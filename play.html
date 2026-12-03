@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>สอยดาวอวยพร Dentory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   /* VOICE festive clinic poster · IDEA the Dentory สอยดาว poster made playable · PICTURE dark lit tree with faceted pastel stars + เดนท์วิน
      COLOUR lavender-white ground, deep violet ink, gold trim, pink accent · TYPE Prompt 800/900 · LAYOUT poster stack: title, rule box, tree, prizes, date, contact */
@@ -101,6 +101,7 @@
   .intro .star{font-size:56px;animation:pulse 1.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(245,196,81,.8))}
   .back .desc{font-size:18px!important;line-height:1.55;color:#3b2470!important;font-weight:500;margin-top:10px!important}
   .back h2{font-size:24px!important}
+  .back .desc.phr{font-family:'Chonburi','Prompt',serif;font-size:clamp(30px,9vw,40px)!important;line-height:1.25;white-space:pre-line;padding:18px 14px;border-radius:12px;width:100%;margin:12px 0 4px!important;font-weight:400;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
   .swoosh{position:absolute;pointer-events:none;z-index:0}
 
   /* modal */
@@ -656,16 +657,13 @@ resize(); buildStars(); updateUI(); requestAnimationFrame(frame);
 <script>
 {
 const BLESS=[
- 'ขอให้ปีใหม่นี้ ยิ้มสวย สุขภาพดี มีความสุขตลอดปี',
- 'ขอให้ทุกวันมีเรื่องให้ยิ้มกว้างๆ อวดฟันสวยๆ ได้ทุกวัน',
- 'ขอให้ปีใหม่ปัง สุขภาพแข็งแรง ฟันแข็งแรงเหมือนกัน',
- 'ขอให้ร่ำรวย เงินทองไหลมา รอยยิ้มไม่หายไปไหน',
- 'ขอให้ครอบครัวอบอุ่น อิ่มท้อง อิ่มใจ ยิ้มได้ทั้งบ้าน',
- 'ขอให้การงานราบรื่น สมหวังทุกเรื่อง เหมือนฟันเรียงสวย',
- 'Merry Christmas & Happy New Year ขอให้มีรอยยิ้มที่สดใสที่สุด',
- 'ขอให้ปีหน้าไม่มีปวดฟัน ไม่มีเสียวฟัน มีแต่เรื่องหวานๆ (แต่แปรงฟันด้วยนะ)',
- 'ขอให้ความสุขเต็มปาก เต็มใจ ตลอดปีใหม่นี้',
- 'ขอให้ได้เจอแต่คนดีๆ เรื่องดีๆ และรอยยิ้มดีๆ'
+ ['ปีนี้\nฉันจะผอม!','#5b2a9b','#fff'],['สู้เขาสิวะ\nอีหญิง!','#d4611c','#fff'],['สิริ\nมงคล','#f6b54a','#7a1010'],
+ ['เงินเดือน\nจงขึ้น','#f7d84a','#b3121a'],['มั่งคั่ง\nร่ำรวย','#e01010','#f7d84a'],['จงไม่\nปวดหลัง','#3f7fc0','#fff'],
+ ['ไม่รับ\nงานด่วน!','#0d4d2c','#fff'],['I TOLD\nพระแม่ลักษมี','#f48b9a','#7a1010'],['รวย!\nรวย!\nรวย!','#661316','#f7d84a'],
+ ['มหาเศรษฐี\nวันที่ 16','#f7a1d8','#5b2a9b'],['แต่ละมื้อ\nแต่ละเดย์','#d81010','#fff'],['ไม่สนิท\nบิดหมด','#126b84','#fff'],
+ ['ตัวแม่\nตัวมัม','#0d4d2c','#fff'],['วาสนา\nผู้ใดน้อ','#4f5a10','#fff'],['ของ\nแทร่','#5a3408','#fff'],
+ ['กรี๊ดสิ\nกรี๊ดเลย','#d1107a','#fff'],['ติด\nแกลม','#6a0a9a','#fff'],['ไอฟู','#b8460a','#fff'],
+ ['ฉ่ำเกิ้น','#0a1fd0','#fff'],['จะ\nเครซี่','#6a0a4a','#fff']
 ];
 const TIPS=[
  'แปรงฟันวันละ 2 ครั้ง ครั้งละ 2 นาที ด้วยยาสีฟันผสมฟลูออไรด์',
@@ -687,14 +685,16 @@ function rnd(a){let m;do{m=a[Math.floor(Math.random()*a.length)]}while(m===lastM
 window.updateUI=function(){};
 window.pick=function(s){
   if(busy) return; busy=true; s.gone=true;
-  const tip=Math.random()<0.5;
-  const p=tip?{kind:'tip',icon:'🦷',name:'เคล็ดลับฟันสวย',desc:rnd(TIPS)}:{kind:'bless',icon:'🎄',name:'คำอวยพรปีใหม่',desc:rnd(BLESS)};
+  const tip=Math.random()<0.4;
+  const p=tip?{kind:'tip',icon:'🦷',name:'เคล็ดลับฟันสวย',desc:rnd(TIPS)}:{kind:'bless',name:'คำอวยพรปีใหม่',ph:rnd(BLESS)};
   flying={x:s.sp[0],y:s.sp[1],R:s.sp[2],c:s.c,t0:performance.now(),prize:p};
 };
 window.showReveal=function(p){
   $('#pLbl').textContent = p.kind==='tip' ? 'Dentory ขอแนะนำ' : 'Dentory ขออวยพร';
-  $('#pIcon').textContent=p.icon; $('#pName').textContent=p.name; $('#pDesc').textContent=p.desc;
-  $('#pCode').style.display='none';
+  $('#pName').textContent=p.name; $('#pCode').style.display='none';
+  const d=$('#pDesc'), ic=$('#pIcon');
+  if(p.kind==='bless'){ ic.style.display='none'; d.className='desc phr'; d.textContent=p.ph[0]; d.style.background=p.ph[1]; d.style.setProperty('color',p.ph[2],'important'); }
+  else { ic.style.display=''; ic.textContent=p.icon; d.className='desc'; d.textContent=p.desc; d.style.background=''; d.style.removeProperty('color'); }
   $('#flip').classList.remove('open'); $('#reveal').classList.add('show');
   $('#nextBtn').textContent='สอยดาวต่อ ⭐';
 };
