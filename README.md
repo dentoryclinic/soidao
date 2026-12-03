@@ -25,3 +25,8 @@
 
 ## เปิดใช้ผ่าน GitHub Pages
 Settings → Pages → Branch: `main` / root → Save
+
+## เวอร์ชันให้คนไข้เล่นเอง (คำอวยพร + เคล็ดลับฟัน)
+`play.html` → https://dentoryclinic.github.io/soidao/play.html
+หน้าต้อนรับ "ยินดีต้อนรับสู่ Dentory" · แตะดาวได้ไม่จำกัด · ไม่มีรางวัลจริง/ไม่บันทึกลงชีท
+แก้ข้อความได้ในตัวแปร `BLESS` (คำอวยพร) และ `TIPS` (เคล็ดลับฟัน) ท้ายไฟล์
