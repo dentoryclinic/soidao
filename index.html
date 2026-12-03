@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>สอยดาว Dentory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* VOICE festive clinic poster · IDEA the Dentory สอยดาว poster made playable · PICTURE dark lit tree with faceted pastel stars + เดนท์วิน
+     COLOUR lavender-white ground, deep violet ink, gold trim, pink accent · TYPE Prompt 800/900 · LAYOUT poster stack: title, rule box, tree, prizes, date, contact */
+  :root{
+    --deep:#3b2470; --ink2:#4a2c8f; --purple:#6a45c9; --violet:#8f6ef0; --lav:#e9e1ff;
+    --pink:#e0468f; --gold:#e9b949; --ink:#2b1d52;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+  html,body{margin:0}
+  body{
+    font-family:'Prompt',system-ui,sans-serif;color:var(--ink);overflow-x:clip;min-height:100dvh;
+    background:
+      radial-gradient(60% 40% at 85% 8%,#ffffff 0%,rgba(255,255,255,0) 70%),
+      radial-gradient(80% 50% at 10% 60%,#efe6ff 0%,rgba(239,230,255,0) 70%),
+      linear-gradient(180deg,#f7f3ff 0%,#eee6ff 55%,#e6dcff 100%);
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(143,110,240,.5);animation:fall linear infinite}
+  @keyframes fall{to{transform:translate3d(var(--dx,20px),105vh,0)}}
+
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 0 22px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+
+  /* header: logo corner + poster title */
+  .head{position:relative;width:100%;padding:16px 16px 0;display:grid;grid-template-columns:31% 1fr;align-items:start}
+  .logoArc{position:absolute;left:-60px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle at 60% 60%,#fff 60%,#faf7ff 100%);border:3px solid var(--gold);box-shadow:0 6px 20px rgba(59,36,112,.12)}
+  .logo{position:relative;z-index:1;width:100%;max-width:130px;margin-top:4px}
+  .title{position:relative;z-index:1;text-align:center}
+  .title h1{margin:0;font-weight:900;line-height:.98;color:var(--ink2);letter-spacing:-.5px;
+    font-size:clamp(42px,12.5vw,64px);
+    text-shadow:0 2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff,0 -2px 0 #fff,0 6px 0 rgba(59,36,112,.18),0 10px 18px rgba(59,36,112,.2)}
+  .title h1 span{display:block}
+  .ribbon{position:relative;display:inline-block;margin-top:10px;padding:7px 18px;color:#fff;font-weight:700;font-size:clamp(14px,4vw,18px);
+    background:linear-gradient(180deg,#7b55dc,#4a2c8f);border-radius:6px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(59,36,112,.3)}
+  .ribbon::before,.ribbon::after{content:"";position:absolute;top:8px;width:26px;height:100%;background:linear-gradient(180deg,#f7dd92,#c9952d);z-index:-1}
+  .ribbon::before{left:-18px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+  .ribbon::after{right:-18px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+
+  /* rule box + remaining */
+  .rule{margin:18px 14px 0;width:calc(100% - 28px);display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;
+    background:linear-gradient(180deg,#4a2c8f,#3b2470);color:#fff;border:2px dashed rgba(255,255,255,.55);outline:3px solid #4a2c8f;box-shadow:0 8px 20px rgba(59,36,112,.25)}
+  .rule svg{flex:none;width:40px;height:40px}
+  .rule .txt{flex:1;line-height:1.25;font-size:14px}
+  .rule .txt b{font-size:21px;font-weight:800}
+  .nw{white-space:nowrap}
+  .rule2{margin-top:10px}
+  .rule .txt b.sm{font-size:17px}
+  .rule .txt span:last-child{color:#f7dd92}
+  .left{display:flex;flex-direction:column;align-items:center;background:#fff;color:var(--ink2);border-radius:12px;padding:4px 10px;min-width:64px}
+  .left small{font-size:11px;color:#7a6aa5}
+  .left b{font-size:24px;line-height:1.1}
+  .gear{border:0;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer;flex:none}
+
+  .hint{margin-top:10px;font-size:14px;color:#5b4a8a;text-align:center}
+  .treeBox{position:relative;width:100%;max-width:480px;aspect-ratio:400/470}
+  .treeBox canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+  .spin{position:absolute;right:10px;top:4px;font-size:12px;color:#7a6aa5;background:rgba(255,255,255,.75);padding:3px 10px;border-radius:999px;pointer-events:none}
+
+  .every{margin:6px 0 0;font-size:clamp(30px,9vw,42px);font-weight:900;line-height:1.1;
+    background:linear-gradient(180deg,#f0559d,#c22a78);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 4px 6px rgba(194,42,120,.25))}
+  .prizes{margin:10px 14px 0;width:calc(100% - 28px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+    background:rgba(255,255,255,.85);border-radius:18px;padding:10px 8px;box-shadow:0 8px 20px rgba(59,36,112,.12)}
+  .prizes div{text-align:center;font-size:12px;line-height:1.25;color:var(--ink2);font-weight:500}
+  .prizes div+div{border-left:1px solid #ece6fb}
+  .prizes svg{display:block;width:56px;height:56px;margin:0 auto 4px}
+
+  .date{margin:12px 14px 0;width:calc(100% - 28px);background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 8px 20px rgba(59,36,112,.12)}
+  .date .r{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid #ece6fb}
+  .date .tag{display:flex;align-items:center;gap:6px;background:var(--ink2);color:#fff;font-size:12px;padding:5px 10px;border-radius:8px;white-space:nowrap}
+  .date .d{font-size:clamp(18px,5.4vw,24px);font-weight:600;color:var(--ink2);white-space:nowrap}
+  .date p{margin:8px 0 0;font-size:14px;color:#4a3d70;line-height:1.4}
+  .contact{margin:12px 14px 0;width:calc(100% - 28px);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;
+    background:linear-gradient(180deg,#4a2c8f,#3b2470);color:#fff;border-radius:999px;padding:10px 14px;font-size:clamp(14px,4.1vw,21px);font-weight:600}
+  .contact a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .contact .ic{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+  .contact .sep{width:2px;height:22px;background:rgba(255,255,255,.5)}
+  .pnote{margin-top:6px;font-size:12px;color:#6b5a99}
+  .foot{margin-top:10px;font-size:11px;color:#7a6aa5;text-align:center}
+  .swoosh{position:absolute;pointer-events:none;z-index:0}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;
+    background:rgba(43,29,82,.55);backdrop-filter:blur(4px);padding:20px}
+  .modal.show{display:flex}
+  .card{position:relative;width:100%;max-width:360px;perspective:1200px}
+  .flip{position:relative;width:100%;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+  .flip.open{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  .front{background:linear-gradient(150deg,var(--deep),var(--purple));color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.3);cursor:pointer}
+  .front .big{font-size:110px;line-height:1;filter:drop-shadow(0 0 20px rgba(245,196,81,.8));animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.08)}}
+  .front p{font-size:20px;font-weight:600;margin:18px 0 0}
+  .front small{opacity:.8}
+  .back{transform:rotateY(180deg);background:linear-gradient(180deg,#fff,#f4efff);box-shadow:0 20px 50px rgba(0,0,0,.3);border:3px solid var(--gold)}
+  .back .lbl{font-size:14px;color:var(--purple);font-weight:600;letter-spacing:1px}
+  .back .icon{font-size:84px;margin:6px 0}
+  .back h2{margin:4px 0;font-size:30px;color:var(--deep);line-height:1.2}
+  .back .desc{font-size:14px;color:#5b4a8a;margin:6px 0 0}
+  .back .code{margin-top:12px;font-size:12px;color:#8a7bb5;background:var(--lav);padding:4px 10px;border-radius:8px}
+  .btn{margin-top:16px;border:0;border-radius:999px;padding:12px 28px;font:600 17px 'Prompt';cursor:pointer;
+    background:linear-gradient(90deg,var(--purple),var(--violet));color:#fff;box-shadow:0 6px 16px rgba(106,69,201,.35)}
+  .btn.ghost{background:#fff;color:var(--deep);box-shadow:none;border:1.5px solid var(--lav)}
+
+  /* summary + staff */
+  .sheet{background:#fff;border-radius:24px;width:100%;max-width:380px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3);max-height:90dvh;overflow:auto}
+  .sheet h3{margin:0 0 6px;color:var(--deep);font-size:22px}
+  .sheet ul{list-style:none;padding:0;margin:10px 0}
+  .sheet li{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#f6f2ff;margin-bottom:6px;font-weight:500}
+  .sheet li span{font-size:24px}
+  .row{display:flex;gap:8px;align-items:center;margin:10px 0}
+  .row label{flex:1;font-size:14px}
+  .row input{width:120px;padding:10px;border-radius:10px;border:1.5px solid var(--lav);font:500 16px 'Prompt';text-align:right}
+  .calc{font-size:14px;color:#5b4a8a;background:#f6f2ff;border-radius:12px;padding:10px;margin:6px 0}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0}
+  .stepper button{width:44px;height:44px;border-radius:50%;border:0;background:var(--lav);font-size:22px;color:var(--deep);cursor:pointer}
+  .stepper b{font-size:34px;color:var(--purple);min-width:50px;text-align:center}
+  .muted{font-size:12px;color:#8a7bb5}
+  .tabs{display:flex;background:#f1ecff;border-radius:12px;padding:4px;margin:8px 0 12px}
+  .tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font:600 14px 'Prompt';color:#6b5a99;cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--deep);box-shadow:0 2px 6px rgba(59,36,112,.12)}
+  .codeIn{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--lav);font:600 20px 'Prompt';text-align:center;letter-spacing:2px;text-transform:uppercase}
+  .res{margin-top:12px;border-radius:14px;padding:14px;text-align:center;font-size:15px}
+  .res.ok{background:#eafaf0;color:#1d6b3a}.res.used{background:#fdecef;color:#a3203d}.res.no{background:#f6f2ff;color:#5b4a8a}
+  .res b{display:block;font-size:20px;margin:4px 0}
+  .pin{display:flex;gap:8px;justify-content:center;margin:12px 0}
+  .sheet li small{margin-left:auto;font-size:12px;color:#6a45c9;background:#fff;padding:2px 8px;border-radius:6px;font-weight:600;letter-spacing:.5px}
+  .demo{font-size:11px;color:#a3203d;text-align:center;margin-top:8px}
+  canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<canvas id="fx"></canvas>
+
+<div class="wrap">
+
+  <header class="head">
+    <div class="logoArc"></div>
+    <img class="logo" src="logo.png" alt="Dentory Dental Clinic">
+    <div class="title">
+      <h1><span>สอยดาว</span><span>Dentory</span></h1>
+      <div class="ribbon">ต้อนรับคริสต์มาส &amp; ปีใหม่</div>
+    </div>
+  </header>
+
+  <div class="rule">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="30" rx="3" fill="#fff"/><path d="M13 11h14M13 16h14M13 21h10" stroke="#4a2c8f" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="31" r="7" fill="#fff" stroke="#4a2c8f" stroke-width="2"/><path d="M9 31l2.2 2.2L15 29" stroke="#4a2c8f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <div class="txt"><span class="nw">ทุกยอด <b>1,500</b></span> <span class="nw">บาท/บิล</span><br><span class="nw">สอยดาวได้ 1 ดวง ⭐</span></div>
+    <div class="left"><small>เหลือ</small><b id="left">0</b><small>ดวง</small></div>
+    <button class="gear" id="staffBtn" title="สำหรับพนักงาน" aria-label="สำหรับพนักงาน">⚙️</button>
+  </div>
+  <div class="rule rule2">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#1877f2"/><path d="M22.5 31V21.6h3.1l.5-3.7h-3.6v-2.3c0-1 .3-1.8 1.8-1.8h1.9v-3.3c-.3 0-1.5-.1-2.8-.1-2.8 0-4.6 1.7-4.6 4.8v2.7h-3.1v3.7h3.1V31z" fill="#fff"/></svg>
+    <div class="txt"><span class="nw">กด <b class="sm">Like</b> เพจ + <b class="sm">Share</b> โพสต์</span><br><span class="nw">สอยดาวได้ 1 ดวง ⭐</span></div>
+  </div>
+  <div class="hint" id="hint">แตะดาวบนต้นไม้ เพื่อสอยดาว!</div>
+
+  <div class="treeBox" id="treeBox">
+    <canvas id="tree3d"></canvas>
+    <div class="spin">↔ ปัดเพื่อหมุน</div>
+    <img id="markImg" src="logo-mark.png" alt="" hidden>
+  </div>
+
+  <div class="every">ทุกดาวมีรางวัล!</div>
+  <div class="prizes" id="prizeList"></div>
+  <div class="pnote">*ส่วนลด 70% เฉพาะขูดหินปูน อุดฟัน ถอนฟัน</div>
+
+  <div class="date">
+    <div class="r"><span class="tag">📅 วันที่จัดกิจกรรม</span><span class="d">4 ธ.ค. 69 – 4 ม.ค. 70</span></div>
+    <p>คลินิกทันตกรรมเดนท์ทอรี<br>หน้าตลาดเทิดไท ตาลคู่ นครราชสีมา</p>
+  </div>
+  <div class="contact">
+    <a href="tel:0814536424"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#3b2470" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></span>โทร 081-4536424</a>
+    <span class="sep"></span>
+    <a href="https://line.me/R/ti/p/@dentory"><span class="ic" style="background:#06c755;color:#fff;font-size:8px;font-weight:800">LINE</span>@dentory</a>
+  </div>
+  <div class="foot">*เงื่อนไขเป็นไปตามที่คลินิกกำหนด · ฆสพ.นม.138/2569</div>
+</div>
+
+<!-- reveal -->
+<div class="modal" id="reveal">
+  <div class="card">
+    <div class="flip" id="flip">
+      <div class="face front" id="front">
+        <div class="big">⭐</div>
+        <p>คุณสอยได้ดาว 1 ดวง!</p>
+        <small>แตะเพื่อเปิดรางวัล</small>
+      </div>
+      <div class="face back">
+        <div class="lbl">ยินดีด้วย! คุณได้รับ</div>
+        <div class="icon" id="pIcon">🎁</div>
+        <h2 id="pName">-</h2>
+        <div class="desc" id="pDesc"></div>
+        <div class="code" id="pCode"></div>
+        <button class="btn" id="nextBtn">ตกลง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- summary -->
+<div class="modal" id="summary">
+  <div class="sheet">
+    <h3>🎉 รางวัลของคุณ</h3>
+    <div class="muted" id="sumTime"></div>
+    <ul id="sumList"></ul>
+    <div class="calc">📸 กรุณาแสดงหน้านี้กับเจ้าหน้าที่เคาน์เตอร์ เพื่อรับรางวัล</div>
+    <button class="btn" id="doneBtn" style="width:100%">เสร็จสิ้น</button>
+  </div>
+</div>
+
+<!-- staff -->
+<div class="modal" id="staff">
+  <div class="sheet">
+    <h3>สำหรับพนักงาน</h3>
+    <div id="pinBox">
+      <div class="muted">ใส่รหัสพนักงาน</div>
+      <input class="codeIn" id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+      <div class="res no" id="pinErr" style="display:none">รหัสไม่ถูกต้อง</div>
+      <button class="btn" id="pinOk" style="width:100%">เข้าสู่ระบบ</button>
+    </div>
+    <div id="staffBody" style="display:none">
+      <div class="tabs"><button class="on" data-t="give">เพิ่มสิทธิ์สอยดาว</button><button data-t="check">ตรวจ / ใช้รหัส</button></div>
+      <div id="tGive">
+        <div class="row"><label>ยอดบิล (บาท)</label><input id="bill" type="number" inputmode="numeric" placeholder="0"></div>
+        <div class="calc" id="billCalc">ทุก 1,500 บาท = 1 ดวง</div>
+        <label class="calc" style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="likeShare" style="width:22px;height:22px;accent-color:#6a45c9"> กด Like เพจ + Share โพสต์แล้ว (+1 ดวง)</label>
+        <div class="muted" style="text-align:center">หรือปรับจำนวนดวงเอง</div>
+        <div class="stepper"><button id="minus">−</button><b id="cnt">0</b><button id="plus">+</button></div>
+        <button class="btn" id="startBtn" style="width:100%">เริ่มสอยดาว</button>
+      </div>
+      <div id="tCheck" style="display:none">
+        <div class="muted">พิมพ์รหัสที่อยู่บนหน้าจอคนไข้</div>
+        <input class="codeIn" id="codeIn" placeholder="DT-XXXXXX" autocomplete="off" autocapitalize="characters">
+        <button class="btn" id="checkBtn" style="width:100%">ตรวจรหัส</button>
+        <div id="checkRes"></div>
+      </div>
+    </div>
+    <button class="btn ghost" id="closeStaff" style="width:100%;margin-top:8px">ปิด</button>
+    <div class="demo" id="demoNote"></div>
+  </div>
+</div>
+
+<script>
+/* ===================== ตั้งค่ารางวัล (แก้ตรงนี้) =====================
+   weight = น้ำหนักโอกาส (ยิ่งมากยิ่งออกบ่อย)   stock = จำนวนที่มี (null = ไม่จำกัด)
+   ตอนนี้เป็นรางวัลตัวอย่าง — รอข้อมูลจริงจากคลินิก                         */
+const PRIZES = [
+  { id:'d70',   icon:'🏷️', name:'ส่วนลด 70%',            desc:'เฉพาะขูดหินปูน อุดฟัน ถอนฟัน ครั้งถัดไป',  weight:1,  stock:null },
+  { id:'d20',   icon:'🏷️', name:'ส่วนลด 20%',            desc:'สำหรับการรักษาครั้งถัดไป',  weight:6,  stock:null },
+  { id:'d10',   icon:'🏷️', name:'ส่วนลด 10%',            desc:'สำหรับการรักษาครั้งถัดไป',  weight:15, stock:null },
+  { id:'clean', icon:'🪥', name:'ชุดทำความสะอาดช่องปาก',   desc:'รับได้ที่เคาน์เตอร์',       weight:22, stock:null },
+  { id:'pt2',   icon:'💜', name:'แต้ม LINE x2',           desc:'สะสมแต้ม @dentory คูณ 2',  weight:34, stock:null },
+  { id:'gift',  icon:'🎁', name:'ของที่ระลึกจากคลินิก',     desc:'รับได้ที่เคาน์เตอร์',       weight:22, stock:null },
+];
+const BAHT_PER_STAR = 1500;
+const STAFF_PIN = '1200';      // รหัสเข้าเมนูพนักงาน (เปลี่ยนได้)
+const SCRIPT_URL = '';         // วางลิงก์ Web app ของ Google Apps Script ตรงนี้ (เว้นว่าง = โหมดทดลอง)
+const STAR_COLORS = ['#a184f2','#f3a3c4','#a6c6f6','#c4b0fa','#f7eedf','#8e6be8'];
+/* ==================================================================== */
+
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+let left = 0, won = [], busy = false;
+
+/* ---------- prize list ---------- */
+const ICONS={
+ tag:`<svg viewBox="0 0 56 56"><defs><linearGradient id="it" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79cf7"/><stop offset="1" stop-color="#6a45c9"/></linearGradient></defs><path d="M30 6h16a4 4 0 0 1 4 4v16L26 50a4 4 0 0 1-5.6 0L6 35.6a4 4 0 0 1 0-5.6z" fill="url(#it)"/><circle cx="41" cy="15" r="4" fill="#fff"/><text x="27" y="36" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(-45 27 31)">%</text></svg>`,
+ brush:`<svg viewBox="0 0 56 56"><defs><linearGradient id="ib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f6ef0"/><stop offset="1" stop-color="#5b3cb8"/></linearGradient></defs><rect x="20" y="4" width="5" height="26" rx="2.5" fill="#c7b3ff" transform="rotate(-10 22 17)"/><rect x="28" y="2" width="5" height="28" rx="2.5" fill="#f6a9c9" transform="rotate(8 30 16)"/><rect x="18" y="2" width="9" height="6" rx="2" fill="#fff" transform="rotate(-10 22 5)"/><path d="M12 24h32l-3 26a4 4 0 0 1-4 3.5H19a4 4 0 0 1-4-3.5z" fill="url(#ib)"/><text x="28" y="44" font-family="serif" font-size="13" font-weight="700" fill="#e9e1ff" text-anchor="middle">D</text></svg>`,
+ line:`<svg viewBox="0 0 56 56"><defs><linearGradient id="il" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b79cf7"/><stop offset="1" stop-color="#5b3cb8"/></linearGradient></defs><circle cx="26" cy="26" r="21" fill="url(#il)"/><circle cx="26" cy="26" r="15" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><rect x="14" y="19" width="24" height="15" rx="7" fill="#fff"/><text x="26" y="30" font-size="7.5" font-weight="800" fill="#6a45c9" text-anchor="middle">LINE</text><text x="47" y="52" font-size="13" font-weight="800" fill="#3b2470" text-anchor="middle">x2</text></svg>`,
+ gift:`<svg viewBox="0 0 56 56"><defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98bf5"/><stop offset="1" stop-color="#6a45c9"/></linearGradient></defs><rect x="8" y="24" width="40" height="28" rx="3" fill="url(#ig)"/><rect x="5" y="17" width="46" height="10" rx="3" fill="#b79cf7"/><rect x="25" y="17" width="6" height="35" fill="#f2c14e"/><path d="M28 17c-6-12-16-8-12-2 2 3 8 2 12 2zm0 0c6-12 16-8 12-2-2 3-8 2-12 2z" fill="#f2c14e" stroke="#c98a1e" stroke-width="1"/><circle cx="43" cy="42" r="8" fill="#fff"/><circle cx="40.5" cy="41" r="1.4" fill="#2b1d52"/><circle cx="45.5" cy="41" r="1.4" fill="#2b1d52"/><path d="M41 45q2 2 4 0" stroke="#2b1d52" stroke-width="1.2" fill="none"/></svg>`};
+const SHOWCASE=[['tag','ส่วนลด<br>สูงสุด 70%'],['brush','ชุดทำ<br>ความสะอาด'],['line','แต้ม<br>LINE x2'],['gift','ของที่ระลึก<br>จากคลินิก']];
+$('#prizeList').innerHTML = SHOWCASE.map(([k,t])=>`<div>${ICONS[k]}${t}</div>`).join('');
+
+/* ---------- snow ---------- */
+for(let i=0;i<28;i++){const s=document.createElement('i');const z=2+Math.random()*5;
+  s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*15}s;--dx:${(Math.random()*60-30)}px`;
+  $('#snow').appendChild(s);}
+
+/* ---------- 3D tree (canvas, no library) ---------- */
+const cvs = $('#tree3d'), g = cvs.getContext('2d');
+let W=0,H=0,F=0;
+const D=12, TARGET_Y=2.75, PITCH=0.2;
+const TIERS=[{R:2.45,h:2.0,b:0.75,n:7},{R:1.95,h:1.8,b:1.85,n:6},{R:1.45,h:1.6,b:2.85,n:4},{R:0.95,h:1.4,b:3.75,n:2}];
+const SEG=16;
+let rot=0, vel=0, autoV=0.35, dragging=false, lastX=0, moved=0, lastT=0;
+let stars=[], bulbs=[], orns=[], flying=null;
+const mark=document.getElementById('markImg');
+const gifts=[{a:0.5,r:2.75,s:0.7,h:0.6,c:'#c7b3ff',k:'#6a45c9'},{a:2.2,r:2.8,s:0.6,h:0.5,c:'#f6a9c9',k:'#ffffff'},
+             {a:3.6,r:2.7,s:0.75,h:0.55,c:'#9cc2ff',k:'#6a45c9'},{a:5.0,r:2.75,s:0.55,h:0.7,c:'#ffc6dc',k:'#8f6ef0'}];
+
+function resize(){const r=cvs.getBoundingClientRect();W=r.width;H=r.height;const d=devicePixelRatio||1;
+  cvs.width=W*d;cvs.height=H*d;g.setTransform(d,0,0,d,0,0);F=Math.min(H*0.95*D/6.2, W*0.98*D/6.2);}
+new ResizeObserver(resize).observe(cvs);
+
+function view(x,y,z){ // world -> view
+  const c=Math.cos(rot),s=Math.sin(rot);
+  const x1=x*c+z*s, z1=-x*s+z*c, y0=y-TARGET_Y;
+  const cp=Math.cos(PITCH),sp=Math.sin(PITCH);
+  return [x1, y0*cp+z1*sp, -y0*sp+z1*cp];
+}
+function proj(v){const k=F/(v[2]+D);return [W/2+v[0]*k, H*0.5-v[1]*k, k];}
+function rotN(nx,ny,nz){const c=Math.cos(rot),s=Math.sin(rot);const x1=nx*c+nz*s,z1=-nx*s+nz*c;
+  const cp=Math.cos(PITCH),sp=Math.sin(PITCH);return [x1, ny*cp+z1*sp, -ny*sp+z1*cp];}
+const L=(()=>{const v=[-0.55,0.55,-0.65],m=Math.hypot(...v);return v.map(a=>a/m)})();
+function shade(n,dark,light){const t=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);return mix(dark,light,0.15+0.85*t);}
+function hex(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));}
+function mix(a,b,t){a=hex(a);b=hex(b);return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;}
+function area(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1];}return s;}
+function poly(p,fill){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle=fill;g.lineWidth=.8;g.stroke();}
+function surfR(t,y){return t.R*(1-(y-t.b)/t.h);}
+
+function buildStars(){
+  stars=[];bulbs=[];orns=[];let i=0;
+  TIERS.forEach((t,ti)=>{
+    for(let k=0;k<t.n;k++){
+      const a=k/t.n*Math.PI*2+ti*0.9, y=t.b+0.18+ (k%2)*0.22;
+      stars.push({a,y,r:surfR(t,y)+0.16,c:STAR_COLORS[i%STAR_COLORS.length],ph:Math.random()*6,gone:false});i++;
+    }
+    const no=[5,4,3,2][ti], BALL=['#f3a3c4','#a6c6f6','#c4b0fa'];
+    for(let k=0;k<no;k++){const a=(k+.5)/t.n*Math.PI*2+ti*0.9+(k*Math.PI*2/no)+0.3, y=t.b+0.3+(k%2)*0.22;
+      orns.push({a,y,r:surfR(t,y)+0.12,ph:Math.random()*6,orn:true,logo:k%2===0&&ti<3,col:BALL[(k+ti)%3],sz:k%2===0&&ti<3?0.3:0.17});}
+    const nb=Math.round(t.R*26);
+    for(let k=0;k<nb;k++){const a=Math.random()*Math.PI*2, y=t.b+0.08+Math.random()*t.h*0.62;
+      bulbs.push({a,y,r:surfR(t,y)+0.03,ph:Math.random()*6});}
+    t.needles=[];for(let k=0;k<SEG*14;k++){let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v;}t.needles.push([Math.floor(k/14),u,v]);}
+  });
+}
+function starPts(cx,cy,R,sx,rotz=0){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5+rotz,rr=i%2?R*.45:R;p.push([cx+rr*Math.cos(a)*sx,cy+rr*Math.sin(a)]);}return p;}
+function drawStar2D(x,y,R,sx,col,alpha=1,rotz=0){
+  const p=starPts(x,y,R,sx,rotz), C=[x,y-R*0.02];
+  const dark=mix(col,'#2b1d52',.45), light=mix(col,'#ffffff',.6);
+  g.save();g.globalAlpha=alpha;
+  g.shadowColor=col;g.shadowBlur=R*0.7;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=col;g.fill();g.shadowBlur=0;
+  for(let i=0;i<10;i++){const a=p[i],b=p[(i+1)%10];
+    const ang=-Math.PI/2+(i+0.5)*Math.PI/5+rotz, lit=0.5+0.5*Math.cos(ang-(-2.3));
+    const side=(i%2===0)?0.18:-0.18;
+    const t=Math.max(0,Math.min(1,lit*0.75+side+0.1));
+    const c=t>0.5?mix(col,'#ffffff',(t-0.5)*1.3):mix(dark,col,t*2);
+    g.beginPath();g.moveTo(C[0],C[1]);g.lineTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.closePath();g.fillStyle=c;g.fill();g.strokeStyle=c;g.lineWidth=.6;g.stroke();}
+  g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();
+  g.lineJoin='round';g.lineWidth=Math.max(.8,R*.07);g.strokeStyle='rgba(255,255,255,.85)';g.stroke();
+  g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(C[0]-R*.18*sx,C[1]-R*.2,R*.07,0,7);g.fill();
+  g.restore();
+}
+
+function hangStar(s,t){ // returns screen info
+  const sway=Math.sin(t*1.6+s.ph)*0.06;
+  const wx=Math.cos(s.a)*s.r, wz=Math.sin(s.a)*s.r;
+  const top=proj(view(wx,s.y+0.42,wz)), v=view(wx,s.y,wz), p=proj(v);
+  const n=rotN(Math.cos(s.a),0,Math.sin(s.a));
+  return {top,p:[p[0]+sway*p[2],p[1]],k:p[2],z:v[2],face:-n[2]};
+}
+function drawHang(s,info){
+  const R=0.37*info.k;
+  g.strokeStyle='rgba(245,196,81,.85)';g.lineWidth=1;g.beginPath();g.moveTo(info.top[0],info.top[1]);g.lineTo(info.p[0],info.p[1]-R);g.stroke();
+  const sx=0.3+0.7*Math.abs(info.face);
+  drawStar2D(info.p[0],info.p[1],R,sx,s.c, info.z>0?0.55:1);
+  s.sp=[info.p[0],info.p[1],R];
+}
+function drawOrn(o,info){
+  const R=(o.sz||0.3)*info.k, sx=o.logo?0.25+0.75*Math.abs(info.face):1, x=info.p[0], y=info.p[1];
+  g.save(); g.globalAlpha=info.z>0?0.5:1;
+  g.strokeStyle='rgba(245,196,81,.85)';g.lineWidth=1;g.beginPath();g.moveTo(info.top[0],info.top[1]);g.lineTo(x,y-R);g.stroke();
+  g.fillStyle='#f5c451';g.fillRect(x-R*.22,y-R*1.08,R*.44,R*.22);
+  g.beginPath();g.ellipse(x,y,R*sx,R,0,0,7);
+  const gr=g.createRadialGradient(x-R*.4*sx,y-R*.4,R*.1,x,y,R);if(o.logo){gr.addColorStop(0,'#ffffff');gr.addColorStop(.7,'#f1ecff');gr.addColorStop(1,'#c7b3ff');}else{gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,o.col);gr.addColorStop(1,mix(o.col,'#2b1d52',.45));}
+  g.fillStyle=gr;g.shadowColor='rgba(143,110,240,.6)';g.shadowBlur=R*.6;g.fill();g.shadowBlur=0;
+  if(o.logo){g.lineWidth=Math.max(1,R*.1);g.strokeStyle='#f5c451';g.stroke();}
+  if(o.logo&&mark.complete&&mark.naturalWidth) g.drawImage(mark,x-R*0.62*sx,y-R*0.6,R*1.24*sx,R*1.18);
+  g.restore();
+}
+function drawBadge(){
+  if(!(mark.complete&&mark.naturalWidth))return;
+  const v=proj([0,(0.36-TARGET_Y)*Math.cos(PITCH)-0.82*Math.sin(PITCH),-(0.36-TARGET_Y)*Math.sin(PITCH)-0.82*Math.cos(PITCH)]);
+  const R=0.27*v[2];
+  g.save();g.beginPath();g.arc(v[0],v[1],R,0,7);g.fillStyle='#fff';g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=6;g.fill();g.shadowBlur=0;
+  g.lineWidth=2;g.strokeStyle='#f5c451';g.stroke();g.drawImage(mark,v[0]-R*.62,v[1]-R*.6,R*1.24,R*1.18);g.restore();
+}
+function drawBulb(b,t){
+  const v=view(Math.cos(b.a)*b.r,b.y,Math.sin(b.a)*b.r);if(v[2]>0.15)return;const p=proj(v);
+  const on=0.35+0.65*(0.5+0.5*Math.sin(t*2.4+b.ph));const r=0.035*p[2];
+  const gr=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3);gr.addColorStop(0,`rgba(255,214,120,${on})`);gr.addColorStop(1,'rgba(255,200,90,0)');
+  g.fillStyle=gr;g.beginPath();g.arc(p[0],p[1],r*3,0,7);g.fill();g.fillStyle=`rgba(255,255,240,${on})`;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();
+}
+function drawGift(q){
+  const cx=Math.cos(q.a)*q.r, cz=Math.sin(q.a)*q.r, s=q.s/2, h=q.h, rr=q.a*1.3;
+  const c=Math.cos(rr),sn=Math.sin(rr);
+  const P=(x,y,z)=>[cx+x*c-z*sn, y, cz+x*sn+z*c];
+  const V=[P(-s,0,-s),P(s,0,-s),P(s,0,s),P(-s,0,s),P(-s,h,-s),P(s,h,-s),P(s,h,s),P(-s,h,s)];
+  const faces=[[4,5,6,7,[0,1,0]],[0,1,5,4,[sn,0,-c]],[1,2,6,5,[c,0,sn]],[2,3,7,6,[-sn,0,c]],[3,0,4,7,[-c,0,-sn]]];
+  const pv=V.map(v=>proj(view(...v)));
+  faces.forEach(f=>{const pts=f.slice(0,4).map(i=>pv[i]);const n=rotN(...f[4]);if(n[2]>0.02)return;
+    poly(pts,shade(n,mix(q.c,'#2b1d52',.45).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,a,b,d)=>'#'+[a,b,d].map(x=>(+x).toString(16).padStart(2,'0')).join('')),q.c));
+    const m=(i,j)=>[(pts[i][0]+pts[j][0])/2,(pts[i][1]+pts[j][1])/2];
+    g.strokeStyle=q.k;g.lineWidth=Math.max(2,0.08*pv[0][2]);g.beginPath();const a=m(0,1),b=m(2,3);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);
+    if(f[4][1]===1){const e=m(1,2),d=m(3,0);g.moveTo(e[0],e[1]);g.lineTo(d[0],d[1]);}g.stroke();});
+}
+function drawFrustum(r0,r1,y0,y1,dark,light){
+  for(let i=0;i<SEG;i++){const a0=i/SEG*Math.PI*2,a1=(i+1)/SEG*Math.PI*2,am=(a0+a1)/2;
+    const n=rotN(Math.cos(am)*(y1-y0),r0-r1,Math.sin(am)*(y1-y0));const m=Math.hypot(...n);const nn=n.map(v=>v/m);
+    const pts=[[r0,y0,a0],[r0,y0,a1],[r1,y1,a1],[r1,y1,a0]].map(([r,y,a])=>proj(view(Math.cos(a)*r,y,Math.sin(a)*r)));
+    if(nn[2]>0.05)continue; poly(pts,shade(nn,dark,light));}
+}
+function drawCone(t){
+  const items=[];
+  for(let i=0;i<SEG;i++){const a0=i/SEG*Math.PI*2,a1=(i+1)/SEG*Math.PI*2,am=(a0+a1)/2;
+    const n=rotN(Math.cos(am)*t.h,t.R,Math.sin(am)*t.h);const m=Math.hypot(...n);const nn=n.map(v=>v/m);
+    if(nn[2]>0.12)continue;
+    // skirt edge slightly wavy for a branch feel
+    const r0=t.R, r1=t.R*(0.93);
+    const pts=[[0,t.b+t.h,am],[r0,t.b,a0],[r1,t.b+0.12,am],[r0,t.b,a1]].map(([r,y,a])=>proj(view(Math.cos(a)*r,y,Math.sin(a)*r)));
+    items.push([pts,nn,i]);
+  }
+  items.forEach(([pts,nn])=>poly([pts[0],pts[1],pts[3]],shade(nn,'#08050f','#3a2a62')));
+  // needles
+  const front=new Set(items.map(it=>it[2]));
+  g.lineCap='round';
+  t.needles.forEach(([i,u,v])=>{if(!front.has(i))return;const a0=i/SEG*Math.PI*2,a1=(i+1)/SEG*Math.PI*2;
+    const ap=[0,t.b+t.h,0],b0=[Math.cos(a0)*t.R,t.b,Math.sin(a0)*t.R],b1=[Math.cos(a1)*t.R,t.b,Math.sin(a1)*t.R];
+    const w=1-u-v, X=ap[0]*w+b0[0]*u+b1[0]*v, Y=ap[1]*w+b0[1]*u+b1[1]*v, Z=ap[2]*w+b0[2]*u+b1[2]*v;
+    const q0=proj(view(X,Y,Z)), q1=proj(view(X*1.06,Y-0.13,Z*1.06));
+    g.strokeStyle=(u+v)>0.55?'rgba(120,96,180,.45)':'rgba(70,52,120,.5)';g.lineWidth=Math.max(1,0.025*q0[2]);
+    g.beginPath();g.moveTo(q0[0],q0[1]);g.lineTo(q1[0],q1[1]);g.stroke();});
+  // branch tufts along the skirt
+  for(let i=0;i<SEG*2;i++){const a=(i+.5)/(SEG*2)*Math.PI*2;const v=view(Math.cos(a)*t.R,t.b,Math.sin(a)*t.R);if(v[2]>-0.15)continue;
+    const p=proj(v),k=p[2],q=proj(view(Math.cos(a)*t.R*1.04,t.b-0.16,Math.sin(a)*t.R*1.04));
+    g.fillStyle='#1b1030';g.beginPath();g.moveTo(p[0]-0.12*k,p[1]-0.02*k);g.lineTo(q[0],q[1]);g.lineTo(p[0]+0.12*k,p[1]-0.02*k);g.closePath();g.fill();}
+}
+
+function skirtShadow(t){
+  g.save();try{g.filter='blur(4px)';}catch(e){}
+  g.strokeStyle='rgba(15,8,40,.55)';g.beginPath();let st=false,k=1;
+  for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;const v=view(Math.cos(a)*t.R*.92,t.b-0.06,Math.sin(a)*t.R*.92);
+    if(v[2]>0){st=false;continue;}const p=proj(v);k=p[2];st?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);st=true;}
+  g.lineWidth=0.16*k;g.stroke();g.restore();
+}
+function frame(now){
+  const t=now/1000, dt=Math.min(0.05,(now-(lastT||now))/1000);lastT=now;
+  if(!dragging){vel+= (autoV-vel)*Math.min(1,dt*1.5); rot+=vel*dt;}
+  g.clearRect(0,0,W,H);
+  // ground glow + shadow
+  const gp=proj(view(0,0,0));
+  let gr=g.createRadialGradient(gp[0],gp[1],0,gp[0],gp[1],3.4*gp[2]);gr.addColorStop(0,'rgba(143,110,240,.35)');gr.addColorStop(1,'rgba(143,110,240,0)');
+  g.fillStyle=gr;g.beginPath();g.ellipse(gp[0],gp[1],3.4*gp[2],0.9*gp[2],0,0,7);g.fill();
+
+  const infos=stars.filter(s=>!s.gone).map(s=>[s,hangStar(s,t)]).concat(orns.map(o=>[o,hangStar(o,t)]));
+  const back=infos.filter(x=>x[1].z>0), front=infos.filter(x=>x[1].z<=0).sort((a,b)=>b[1].z-a[1].z);
+  const gv=gifts.map(q=>[q,view(Math.cos(q.a)*q.r,0,Math.sin(q.a)*q.r)[2]]);
+  gv.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).forEach(x=>drawGift(x[0]));
+  back.forEach(([s,i])=>s.orn?drawOrn(s,i):drawHang(s,i));
+  drawFrustum(0.62,0.82,0,0.62,'#4a2f8a','#a98bf5');          // pot
+  drawFrustum(0.86,0.86,0.58,0.7,'#3b2470','#8f6ef0');         // rim
+  drawFrustum(0.22,0.2,0.7,0.9,'#3a2418','#8a6048');           // trunk
+  TIERS.forEach((tier,i)=>{ if(i) skirtShadow(tier); drawCone(tier); });
+  bulbs.forEach(b=>drawBulb(b,t));
+  drawBadge();
+  front.forEach(([s,i])=>s.orn?drawOrn(s,i):drawHang(s,i));
+  gv.filter(x=>x[1]<=0).sort((a,b)=>b[1]-a[1]).forEach(x=>drawGift(x[0]));
+  // top star
+  const tp=proj(view(0,5.45,0)); drawStar2D(tp[0],tp[1],0.6*tp[2],0.4+0.6*Math.abs(Math.cos(rot*1.2)),'#9a7cf0');
+  // flying picked star
+  if(flying){const e=Math.min(1,(now-flying.t0)/750),k=1-Math.pow(1-e,3);
+    const x=flying.x+(W/2-flying.x)*k, y=flying.y+(H*0.45-flying.y)*k-Math.sin(e*Math.PI)*60, R=flying.R*(1+k*3);
+    drawStar2D(x,y,R,0.3+0.7*Math.abs(Math.cos(e*Math.PI*2)),flying.c,1-Math.max(0,e-.8)*5);
+    if(e>=1){const p=flying.prize;flying=null;showReveal(p);}}
+  requestAnimationFrame(frame);
+}
+
+/* drag to spin, tap to pick */
+cvs.addEventListener('pointerdown',e=>{dragging=true;moved=0;lastX=e.clientX;cvs.setPointerCapture(e.pointerId);vel=0;});
+cvs.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;moved+=Math.abs(dx);
+  const d=dx*0.012;rot+=d;vel=d*60;});
+cvs.addEventListener('pointerup',e=>{dragging=false;if(moved<8)tap(e);});
+cvs.addEventListener('pointercancel',()=>{dragging=false;});
+function tap(e){
+  const r=cvs.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  let best=null,bd=1e9;
+  stars.forEach(s=>{if(s.gone||!s.sp)return;const info=hangStar(s,performance.now()/1000);if(info.z>0.3)return;
+    const d=Math.hypot(s.sp[0]-x,s.sp[1]-y);if(d<Math.max(26,s.sp[2]*1.6)&&d<bd){bd=d;best=s;}});
+  if(best) pick(best);
+}
+
+/* ---------- logic ---------- */
+function updateUI(){
+  $('#left').textContent=left;
+    $('#hint').textContent = left>0 ? 'แตะดาวบนต้นไม้ เพื่อสอยดาว!' : 'ให้เจ้าหน้าที่กด ⚙️ เพื่อเพิ่มสิทธิ์';
+}
+function randomPrize(){
+  const pool=PRIZES.filter(p=>p.stock===null||p.stock>0);
+  let t=pool.reduce((s,p)=>s+p.weight,0), r=Math.random()*t;
+  for(const p of pool){ if((r-=p.weight)<0) return p; }
+  return pool[pool.length-1];
+}
+function pick(s){
+  if(busy) return;
+  if(left<=0){ shake(); return; }
+  busy=true; left--; updateUI();
+  s.gone=true;
+  let p=randomPrize(); if(p.stock!==null) p.stock--;
+  const c=genCode(); const item={...p,code:c}; won.push(item);
+  queueLog({action:'log',code:c,prize:p.name,bill:curBill});
+  p=item;
+  flying={x:s.sp[0],y:s.sp[1],R:s.sp[2],c:s.c,t0:performance.now(),prize:p};
+}
+function shake(){const b=$('#treeBox');b.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});}
+
+function showReveal(p){
+  $('#pIcon').textContent=p.icon; $('#pName').textContent=p.name; $('#pDesc').textContent=p.desc;
+  $('#pCode').textContent='รหัส '+p.code;
+  $('#flip').classList.remove('open'); $('#reveal').classList.add('show');
+  $('#nextBtn').textContent = left>0 ? `สอยต่อ (เหลือ ${left} ดวง)` : 'ดูรางวัลทั้งหมด';
+}
+$('#front').addEventListener('click',()=>{ $('#flip').classList.add('open'); setTimeout(confetti,350); });
+$('#nextBtn').addEventListener('click',()=>{
+  $('#reveal').classList.remove('show'); busy=false;
+  if(left<=0) showSummary();
+});
+function showSummary(){
+  $('#sumList').innerHTML=won.map(p=>`<li><span>${p.icon}</span>${p.name}<small>${p.code}</small></li>`).join('');
+  $('#sumTime').textContent=new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+  $('#summary').classList.add('show');
+}
+$('#doneBtn').addEventListener('click',()=>{ $('#summary').classList.remove('show'); won=[]; buildStars(); updateUI(); });
+function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const r=new Uint32Array(6);crypto.getRandomValues(r);
+  return 'DT-'+[...r].map(x=>A[x%A.length]).join('');}
+
+/* ---------- บันทึก / ตรวจรหัส (Google Sheet) ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const nowTH=()=>new Date().toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'});
+async function api(params){
+  if(!SCRIPT_URL){ // โหมดทดลอง: เก็บในเครื่องนี้เท่านั้น
+    const db=store.get('soidao_demo',{});
+    if(params.action==='log'){ if(!db[params.code]) db[params.code]={code:params.code,prize:params.prize,wonAt:nowTH(),bill:params.bill,used:false}; store.set('soidao_demo',db); return {ok:true}; }
+    const r=db[params.code]; if(!r) return {ok:true,found:false};
+    if(params.action==='check') return {ok:true,found:true,...r};
+    if(params.action==='redeem'){ if(r.used) return {ok:true,found:true,...r,already:true}; r.used=true;r.usedAt=nowTH();store.set('soidao_demo',db);return {ok:true,found:true,...r}; }
+  }
+  const res=await fetch(SCRIPT_URL+'?'+new URLSearchParams(params));
+  return res.json();
+}
+function queueLog(item){const q=store.get('soidao_queue',[]);q.push(item);store.set('soidao_queue',q);flush();}
+let flushing=false;
+async function flush(){
+  if(flushing) return; flushing=true;
+  let q=store.get('soidao_queue',[]);
+  while(q.length){ try{ const r=await api(q[0]); if(!r.ok) break; q.shift(); store.set('soidao_queue',q);}catch(e){ break; } }
+  flushing=false;
+}
+setInterval(flush,15000); addEventListener('online',flush);
+
+
+/* ---------- staff panel ---------- */
+let cnt=0;
+const setCnt=v=>{cnt=Math.max(0,Math.min(19,v));$('#cnt').textContent=cnt;};
+let curBill=0, staffIn=false;
+$('#demoNote').textContent = SCRIPT_URL ? '' : 'โหมดทดลอง: ยังไม่ได้เชื่อม Google Sheet รหัสจะตรวจได้เฉพาะเครื่องนี้';
+function openStaff(){ $('#bill').value=''; setCnt(0); $('#likeShare').checked=false; $('#billCalc').textContent='ทุก 1,500 บาท = 1 ดวง';
+  $('#pinBox').style.display=staffIn?'none':'block'; $('#staffBody').style.display=staffIn?'block':'none';
+  $('#pinIn').value=''; $('#pinErr').style.display='none'; $('#checkRes').innerHTML=''; $('#codeIn').value='';
+  $('#staff').classList.add('show'); if(!staffIn) setTimeout(()=>$('#pinIn').focus(),100); }
+$('#staffBtn').addEventListener('click',openStaff);
+$('#pinOk').onclick=()=>{ if($('#pinIn').value===STAFF_PIN){staffIn=true;openStaff();} else $('#pinErr').style.display='block'; };
+$('#pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pinOk').click();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#tGive').style.display=b.dataset.t==='give'?'block':'none'; $('#tCheck').style.display=b.dataset.t==='check'?'block':'none';});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function normCode(v){v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.startsWith('DT'))v=v.slice(2);return v?'DT-'+v:'';}
+async function doCheck(action){
+  const code=normCode($('#codeIn').value); if(!code) return; $('#codeIn').value=code;
+  const box=$('#checkRes'); box.innerHTML='<div class="res no">กำลังตรวจ…</div>';
+  try{
+    await flush();
+    const r=await api({action,code});
+    if(!r.ok) throw new Error(r.error||'error');
+    if(!r.found){ box.innerHTML=`<div class="res used">❌ ไม่พบรหัสนี้<b>${esc(code)}</b>ตรวจตัวอักษรอีกครั้ง</div>`; return; }
+    const info=`<b>${esc(r.prize)}</b>สอยเมื่อ ${esc(r.wonAt)}${r.bill?` · บิล ${Number(r.bill).toLocaleString()} บาท`:''}`;
+    if(action==='redeem' && !r.already){ box.innerHTML=`<div class="res ok">✅ ใช้สิทธิ์เรียบร้อย${info}<br>ใช้เมื่อ ${esc(r.usedAt)}</div>`; return; }
+    if(r.used){ box.innerHTML=`<div class="res used">⛔ รหัสนี้ใช้ไปแล้ว${info}<br>ใช้เมื่อ ${esc(r.usedAt)}</div>`; return; }
+    box.innerHTML=`<div class="res ok">✅ ยังไม่ได้ใช้${info}<button class="btn" id="redeemBtn">ยืนยันใช้สิทธิ์</button></div>`;
+    $('#redeemBtn').onclick=()=>doCheck('redeem');
+  }catch(e){ box.innerHTML='<div class="res used">เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง</div>'; }
+}
+$('#checkBtn').onclick=()=>doCheck('check');
+$('#codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')doCheck('check');});
+function recalc(){const b=+$('#bill').value||0, n=Math.floor(b/BAHT_PER_STAR), ls=$('#likeShare').checked?1:0;
+  $('#billCalc').textContent=`ยอด ${b.toLocaleString()} บาท → ${n} ดวง`+(ls?' + Like/Share 1 ดวง':''); setCnt(n+ls);}
+$('#bill').addEventListener('input',recalc); $('#likeShare').addEventListener('change',recalc);
+
+$('#minus').onclick=()=>setCnt(cnt-1); $('#plus').onclick=()=>setCnt(cnt+1);
+$('#closeStaff').onclick=()=>{ $('#staff').classList.remove('show'); staffIn=false; };
+$('#startBtn').onclick=()=>{ if(cnt<=0) return; staffIn=false; curBill=+$('#bill').value||0; left=cnt; won=[]; buildStars(); updateUI(); $('#staff').classList.remove('show'); };
+
+/* ---------- confetti ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);} size(); addEventListener('resize',size);
+function confetti(){
+  const cols=['#8f6ef0','#f6a9c9','#9cc2ff','#f5c451','#ffffff','#c7b3ff'];
+  for(let i=0;i<140;i++) parts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,
+    s:4+Math.random()*6,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:120+Math.random()*40,star:Math.random()<.3});
+  if(parts.length<=140) requestAnimationFrame(loop);
+}
+function loop(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life-->0);
+  for(const p of parts){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.life/40);
+    if(p.star){cx.font=`${p.s*2.4}px serif`;cx.fillText('★',0,0);} else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+    cx.restore();}
+  if(parts.length) requestAnimationFrame(loop); else cx.clearRect(0,0,innerWidth,innerHeight);
+}
+
+resize(); buildStars(); updateUI(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
