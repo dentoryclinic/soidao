@@ -161,7 +161,7 @@
   <div class="i1">ยินดีต้อนรับสู่</div>
   <div class="i2">Dentory</div>
   <div class="star">⭐</div>
-  <div class="i3">สอยดาวบนต้นคริสต์มาส<br>รับคำอวยพรปีใหม่ &amp; เคล็ดลับฟันสวย</div>
+  <div class="i3">สอยดาวบนต้นคริสต์มาส<br>รับคำคมเฮงๆ รับปีใหม่</div>
   <button class="btn" id="introBtn">เริ่มสอยดาว ✨</button>
 </div>
 <canvas id="fx"></canvas>
@@ -179,7 +179,7 @@
 
   <div class="welcome">
     <div class="w1">ยินดีต้อนรับสู่ Dentory ✨</div>
-    <div class="w2">แตะดาวบนต้นไม้ รับคำอวยพรปีใหม่ &amp; เคล็ดลับฟันสวย</div>
+    <div class="w2">แตะดาวบนต้นไม้ รับคำคมเฮงๆ รับปีใหม่</div>
   </div>
   <span id="left" hidden></span><button id="staffBtn" hidden></button>
   <div class="hint" id="hint">แตะดาวบนต้นไม้ เพื่อสอยดาว!</div>
@@ -685,8 +685,8 @@ function rnd(a){let m;do{m=a[Math.floor(Math.random()*a.length)]}while(m===lastM
 window.updateUI=function(){};
 window.pick=function(s){
   if(busy) return; busy=true; s.gone=true;
-  const tip=Math.random()<0.4;
-  const p=tip?{kind:'tip',icon:'🦷',name:'เคล็ดลับฟันสวย',desc:rnd(TIPS)}:{kind:'bless',name:'คำอวยพรปีใหม่',ph:rnd(BLESS)};
+  const tip=false;
+  const p=tip?{kind:'tip',icon:'🦷',name:'เคล็ดลับฟันสวย',desc:rnd(TIPS)}:{kind:'bless',name:'คำคมปีใหม่',ph:rnd(BLESS)};
   flying={x:s.sp[0],y:s.sp[1],R:s.sp[2],c:s.c,t0:performance.now(),prize:p};
 };
 window.showReveal=function(p){
