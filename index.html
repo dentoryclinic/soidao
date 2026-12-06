@@ -173,6 +173,61 @@
   .sheet li small{margin-left:auto;font-size:12px;color:#6a45c9;background:#fff;padding:2px 8px;border-radius:6px;font-weight:600;letter-spacing:.5px}
   .demo{font-size:11px;color:#a3203d;text-align:center;margin-top:8px}
   canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+  /* ===== Valentine pink theme ===== */
+  :root{--deep:#8a1f4f;--ink2:#b8235f;--purple:#e0468f;--violet:#f06a9a;--lav:#ffe0ec;--ink:#5a1834}
+  body{background:radial-gradient(60% 40% at 85% 8%,#fff 0%,rgba(255,255,255,0) 70%),radial-gradient(80% 50% at 10% 60%,#ffe6f0 0%,rgba(255,230,240,0) 70%),linear-gradient(180deg,#fff2f7 0%,#ffe1ec 55%,#ffd3e3 100%)}
+  .snow i{background:#fff;box-shadow:0 0 8px rgba(240,106,154,.6)}
+  .heartf{position:fixed;z-index:0;pointer-events:none;color:#ff8fb5;opacity:.55;animation:hf linear infinite;filter:drop-shadow(0 4px 6px rgba(224,70,143,.25))}
+  @keyframes hf{0%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}100%{transform:translateY(0) rotate(-8deg)}}
+  .logoArc{border-color:#f3b0c8}
+  .title h1{color:#b8235f;text-shadow:0 2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff,0 -2px 0 #fff,0 6px 0 rgba(184,35,95,.15),0 10px 18px rgba(184,35,95,.2)}
+  .ribbon{background:linear-gradient(180deg,#f47aa6,#d43d78);box-shadow:0 6px 14px rgba(184,35,95,.3)}
+  .rule{background:linear-gradient(180deg,#f06a9a,#d43d78);outline-color:#d43d78;box-shadow:0 8px 20px rgba(184,35,95,.25)}
+  .rule svg rect[fill="#fff"]+path,.rule svg path[stroke="#4a2c8f"]{stroke:#d43d78}
+  .rule .txt span:last-child{color:#fff4b8}
+  .left{color:#b8235f}
+  .hint{color:#9a4a6a}
+  .prizes div{color:#b8235f}
+  .date .tag{background:#d43d78}.date .d{color:#b8235f}
+  .contact{background:linear-gradient(180deg,#f06a9a,#d43d78)}
+  .contact .ic svg path{fill:#d43d78}
+  .btn{background:linear-gradient(90deg,#e0468f,#f47aa6);box-shadow:0 6px 16px rgba(224,70,143,.35)}
+  .btn.ghost{background:#fff;color:#b8235f;border-color:#ffd0e0}
+  .back{border-color:#f3b0c8}.back .lbl{color:#e0468f}.back h2{color:#8a1f4f}
+  .front{background:linear-gradient(150deg,#d43d78,#f47aa6)}
+  .sheet li{background:#fff0f6}.sheet li small{color:#d43d78}
+  .tabs{background:#ffeaf2}.tabs button.on{color:#8a1f4f}
+
+  .machine{background:linear-gradient(180deg,#ffe3ee 0%,#ffc6da 60%,#ffb3cd 100%);border-radius:34px 34px 22px 22px;padding:58px 14px 0;margin-top:56px;
+    box-shadow:0 20px 44px rgba(184,35,95,.28),inset 0 2px 0 #fff,inset 0 0 0 6px rgba(255,255,255,.55),inset 0 -4px 0 rgba(184,35,95,.12)}
+  .bowTop{position:absolute;left:50%;top:-58px;width:62%;max-width:260px;transform:translateX(-50%);z-index:4;filter:drop-shadow(0 6px 8px rgba(184,35,95,.25))}
+  .lights{position:absolute;inset:14px 6px auto 6px;height:calc(100% - 140px);pointer-events:none;z-index:2}
+  .lights i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff6d8;box-shadow:0 0 8px 3px rgba(255,225,150,.85);animation:tw 1.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+  .glass{background:linear-gradient(180deg,#fff7fb,#ffe6f0);border:4px solid rgba(255,255,255,.9);box-shadow:inset 0 0 0 2px #ffc0d6,inset 0 12px 30px rgba(240,106,154,.18);padding:16px 10px 6px}
+  .shelf{gap:8px;padding:0 2px 16px}
+  .shelf::after{background:linear-gradient(180deg,#ffffff,#ffd0e2);height:12px;box-shadow:0 3px 8px rgba(240,106,154,.35),0 0 10px rgba(255,255,255,.9)}
+  .box{aspect-ratio:1/1.08}
+  .gift{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+  .gift .bow{position:absolute;top:0;left:50%;width:72%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 2px 2px rgba(184,35,95,.25))}
+  .gift .lid{position:absolute;top:21%;left:3%;right:3%;height:15%;border-radius:8px;background:linear-gradient(180deg,#fff,#ffe1ec);box-shadow:0 3px 0 #f6b6cd,inset 0 -2px 0 rgba(240,106,154,.15)}
+  .gift .body{position:absolute;top:33%;left:7%;right:7%;bottom:3%;border-radius:4px 4px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    background:linear-gradient(180deg,#fff6fa,#ffdfeb);box-shadow:0 8px 12px rgba(184,35,95,.2),inset 0 0 0 1px rgba(240,106,154,.15);color:#8a1f4f;text-align:center}
+  .box .pct{color:#e0468f;text-shadow:0 2px 0 #fff;font-size:clamp(20px,6.6vw,28px)}
+  .box .lb{color:#8a1f4f;text-shadow:none;font-size:clamp(10px,2.9vw,12px)}
+  .box .ico{width:44%;background:radial-gradient(circle at 40% 35%,#fff,#ffe9f1);box-shadow:0 0 0 2px #ffd0e0,0 3px 6px rgba(184,35,95,.25)}
+  .box.gold .gift .body{background:linear-gradient(180deg,#fff8e1,#ffe39a)}.box.gold .gift .lid{background:linear-gradient(180deg,#fffaf0,#ffe9b0);box-shadow:0 3px 0 #e8c060}
+  .box.gold .pct{color:#d0841a;text-shadow:0 2px 0 #fff}.box.gold .lb{color:#7a4a08}
+  .box.on{transform:translateY(-4px) scale(1.05)}
+  .box.on .gift .body,.box.on .gift .lid{filter:brightness(1.06);box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(255,170,200,.8),0 0 26px 8px rgba(255,140,180,.85)}
+  .mBase{background:transparent;box-shadow:none;margin:6px -14px 0;padding:14px 16px 18px}
+  .play{display:flex;align-items:center;justify-content:center;gap:14px;width:76%;color:#fff;letter-spacing:2px;
+    background:linear-gradient(180deg,#ff8db5 0%,#f0558f 50%,#d83a78 100%);border:4px solid #ffe3a6;
+    box-shadow:0 7px 0 #b8235f,0 14px 24px rgba(184,35,95,.35),inset 0 3px 0 rgba(255,255,255,.45);text-shadow:0 2px 0 rgba(140,20,70,.35)}
+  .play::before{content:"";width:0;height:0;border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;filter:drop-shadow(0 2px 0 rgba(140,20,70,.3))}
+  .play:active,.play.press{box-shadow:0 2px 0 #b8235f,0 6px 12px rgba(184,35,95,.3)}
+  .mLeft{color:#8a1f4f}
+  .prizes svg,.box .ico svg{filter:hue-rotate(62deg) saturate(1.1)}
 </style>
 </head>
 <body>
@@ -203,7 +258,13 @@
   <div class="hint" id="hint">แตะดาวบนต้นไม้ เพื่อสอยดาว!</div>
 
   <div class="machine" id="treeBox">
-    <div class="mTop"><img id="mLogo" alt="">สอยดาวนำโชค</div>
+    <svg class="bowTop" viewBox="0 0 240 130"><defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4ea"/><stop offset="1" stop-color="#f6d3c0"/></linearGradient><radialGradient id="hg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd0e0"/><stop offset=".5" stop-color="#ff6fa3"/><stop offset="1" stop-color="#d43d78"/></radialGradient></defs>
+      <path d="M120 92 C80 40 14 40 20 78 C26 108 86 104 120 92Z" fill="url(#rb)" stroke="#f0c4ae" stroke-width="2"/><path d="M120 92 C160 40 226 40 220 78 C214 108 154 104 120 92Z" fill="url(#rb)" stroke="#f0c4ae" stroke-width="2"/>
+      <path d="M112 96 L84 128 L100 124 L106 130 L120 98Z M128 96 L156 128 L140 124 L134 130 L120 98Z" fill="url(#rb)" stroke="#f0c4ae" stroke-width="2"/>
+      <path d="M120 36c-10-18-44-14-44 10 0 22 28 36 44 48 16-12 44-26 44-48 0-24-34-28-44-10z" fill="url(#hg)" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="100" cy="40" rx="10" ry="6" fill="#fff" opacity=".7" transform="rotate(-30 100 40)"/><path d="M120 92c-5-6-14-5-14 2 0 5 8 9 14 13 6-4 14-8 14-13 0-7-9-8-14-2z" fill="#ff8db5" stroke="#fff" stroke-width="2"/></svg>
+    <div class="lights" id="lights"></div>
+    <img id="mLogo" alt="" hidden>
     <div class="glass" id="grid"></div>
     <div class="mBase">
       <button class="play" id="playBtn">PLAY</button>
@@ -347,12 +408,13 @@ function boxHTML(name){
   const lb=name.startsWith('ชุด')?'ชุดทำ\nความสะอาด':name.startsWith('แต้ม')?'แต้ม LINE x2':'ของที่ระลึก';
   return `<div class="ico">${ICONS[k]}</div><div class="lb">${lb}</div>`;
 }
+const BOWSVG=`<svg class="bow" viewBox="0 0 120 60"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9cc0"/><stop offset="1" stop-color="#e0468f"/></linearGradient></defs><path d="M60 34 C40 6 10 4 12 22 C14 38 40 40 60 34Z" fill="url(#bw)"/><path d="M60 34 C80 6 110 4 108 22 C106 38 80 40 60 34Z" fill="url(#bw)"/><path d="M58 36 L44 58 L52 56 L56 60 L60 38Z M62 36 L76 58 L68 56 L64 60 L60 38Z" fill="#e0468f"/><path d="M60 26c-3-5-11-4-11 2 0 5 7 9 11 12 4-3 11-7 11-12 0-6-8-7-11-2z" fill="#ffb3cd" stroke="#fff" stroke-width="2"/><path d="M24 16c6-2 14 2 22 10" stroke="#fff" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/></svg>`;
 function renderMachine(){
   let h='';
   for(let r=0;r<3;r++){
     h+='<div class="shelf">';
     for(let c=0;c<3;c++){const i=r*3+c,n=LAYOUT[i];
-      h+=`<div class="box${n==='ส่วนลด 70%'?' gold':''}" data-i="${i}"><div class="tab"></div><div class="cube">${boxHTML(n)}</div></div>`;}
+      h+=`<div class="box${n==='ส่วนลด 70%'?' gold':''}" data-i="${i}"><div class="gift">${BOWSVG}<div class="lid"></div><div class="body">${boxHTML(n)}</div></div></div>`;}
     h+='</div>';
   }
   $('#grid').innerHTML=h;
@@ -363,6 +425,12 @@ function clearWin(){boxes().forEach(b=>b.classList.remove('on','win'));}
 function buildStars(){ clearWin(); }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 renderMachine();
+{ // fairy lights on the frame + floating hearts
+  let lh=''; for(let k=0;k<7;k++){ const y=(k/6*100).toFixed(1); lh+=`<i style="left:0;top:${y}%;animation-delay:${k*.2}s"></i><i style="right:0;top:${y}%;animation-delay:${k*.2+.1}s"></i>`; }
+  $('#lights').innerHTML=lh;
+  const HS=[[6,18,34],[88,12,44],[4,52,26],[92,48,30],[10,84,22],[86,80,36]];
+  HS.forEach(([x,y,s],k)=>{const d=document.createElement('div');d.className='heartf';d.textContent='♥';d.style.cssText=`left:${x}%;top:${y}%;font-size:${s}px;animation-duration:${4+k*.7}s`;document.body.appendChild(d);});
+}
 
 /* ---------- logic ---------- */
 const TOKEN = (new URLSearchParams(location.search).get('t')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -537,7 +605,7 @@ if(TOKEN){ document.querySelector('.gear').style.display='none'; }
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
 function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);} size(); addEventListener('resize',size);
 function confetti(){
-  const cols=['#8f6ef0','#f6a9c9','#9cc2ff','#f5c451','#ffffff','#c7b3ff'];
+  const cols=['#f06a9a','#ffb3cd','#ff8db5','#f5c451','#ffffff','#e0468f'];
   for(let i=0;i<140;i++) parts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,
     s:4+Math.random()*6,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:120+Math.random()*40,star:Math.random()<.3});
   if(parts.length<=140) requestAnimationFrame(loop);
