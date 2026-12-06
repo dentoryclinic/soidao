@@ -254,6 +254,7 @@
   @keyframes land{0%{transform:scale(1.28,.7)}35%{transform:scale(.88,1.14)}60%{transform:scale(1.08,.94)}80%{transform:scale(.97,1.03)}100%{transform:scale(1,1)}}
   @keyframes pjel{0%{transform:scale(1.15,.82)}40%{transform:scale(.92,1.1)}70%{transform:scale(1.04,.97)}100%{transform:scale(1,1)}}
   .back h2{font-size:clamp(22px,6.6vw,28px)!important}
+  .glass{overflow:hidden}
 </style>
 </head>
 <body>
@@ -475,6 +476,7 @@ function springLoop(now){
 }
 requestAnimationFrame(springLoop);
 $('#playBtn').addEventListener('pointerdown',()=>poke($('#playBtn'),5));
+requestAnimationFrame(()=>dropAll());
 { // fairy lights on the frame + floating hearts
   let lh=''; for(let k=0;k<7;k++){ const y=(k/6*100).toFixed(1); lh+=`<i style="left:0;top:${y}%;animation-delay:${k*.2}s"></i><i style="right:0;top:${y}%;animation-delay:${k*.2+.1}s"></i>`; }
   $('#lights').innerHTML=lh;
@@ -561,7 +563,22 @@ async function dropBox(i){
   poke(c.querySelector('.gift'),10); burst(c,6);
   $('#tray').classList.add('got');
 }
-function resetDrop(){ if(dropped){ dropped.c.remove(); dropped.b.style.visibility=''; dropped=null; } $('#tray').classList.remove('got'); }
+function fallIn(b,delay=0){
+  const gr=$('#grid').getBoundingClientRect(), br=b.getBoundingClientRect();
+  const dy=-(br.top-gr.top+br.height+30);
+  b.style.visibility='';
+  const a=b.animate([
+    {transform:`translateY(${dy}px)`,opacity:0},
+    {transform:`translateY(${dy*0.6}px)`,opacity:1,offset:.25},
+    {transform:'translateY(0)',offset:.72,easing:'ease-out'},
+    {transform:'translateY(-14px)',offset:.86,easing:'ease-in'},
+    {transform:'translateY(0)'}],{duration:760,delay,easing:'cubic-bezier(.55,0,1,.45)',fill:'backwards'});
+  setTimeout(()=>poke(b.querySelector('.gift'),8),delay+540);
+  setTimeout(()=>poke(b.querySelector('.gift'),3),delay+740);
+  return a;
+}
+function resetDrop(){ if(dropped){ dropped.c.remove(); const b=dropped.b; dropped=null; fallIn(b,150); } $('#tray').classList.remove('got'); }
+function dropAll(){ boxes().forEach((b,i)=>fallIn(b,250+(8-i)*90+Math.random()*60)); }
 function alertBox(msg){ $('#hint').textContent=msg; shake(); }
 function shake(){const b=$('#treeBox');b.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});}
 
