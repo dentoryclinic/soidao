@@ -98,7 +98,6 @@
     background:linear-gradient(180deg,#d9cdfa,#bfaef0);box-shadow:inset 0 3px 0 rgba(255,255,255,.6)}
   .play{border:0;cursor:pointer;width:70%;padding:12px 0;border-radius:999px;font:900 clamp(30px,10vw,44px)/1 'Prompt',system-ui,sans-serif;letter-spacing:3px;color:#3b2470;
     background:linear-gradient(180deg,#ffffff 0%,#f1ecff 60%,#e1d6ff 100%);box-shadow:0 7px 0 #a593e0,0 12px 20px rgba(59,36,112,.3),inset 0 -3px 0 rgba(106,69,201,.15);transition:transform .08s,box-shadow .08s}
-  .play:active,.play.press{transform:translateY(5px);box-shadow:0 2px 0 #a593e0,0 6px 12px rgba(59,36,112,.25)}
   .play:disabled{opacity:.75;cursor:default}
   .mLeft{font-size:14px;color:#3b2470;font-weight:600}.mLeft b{font-size:18px}
 
@@ -225,7 +224,9 @@
     background:linear-gradient(180deg,#ff8db5 0%,#f0558f 50%,#d83a78 100%);border:4px solid #ffe3a6;
     box-shadow:0 7px 0 #b8235f,0 14px 24px rgba(184,35,95,.35),inset 0 3px 0 rgba(255,255,255,.45);text-shadow:0 2px 0 rgba(140,20,70,.35)}
   .play::before{content:"";width:0;height:0;border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;filter:drop-shadow(0 2px 0 rgba(140,20,70,.3))}
-  .play:active,.play.press{box-shadow:0 2px 0 #b8235f,0 6px 12px rgba(184,35,95,.3)}
+  .play:active{box-shadow:0 3px 0 #b8235f,0 6px 12px rgba(184,35,95,.3)}
+  .box .gift{transform-origin:50% 100%;will-change:transform}.box{cursor:pointer}.play{transform-origin:50% 100%}
+  .pop{position:absolute;z-index:8;pointer-events:none;font-size:20px;color:#ff6fa3;text-shadow:0 2px 4px rgba(184,35,95,.3)}
   .mLeft{color:#8a1f4f}
   .prizes svg,.box .ico svg{filter:hue-rotate(62deg) saturate(1.1)}
   .box .q{font-size:clamp(34px,11vw,48px);font-weight:900;line-height:1;background:linear-gradient(180deg,#ff8db5,#d43d78);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff)}
@@ -243,20 +244,14 @@
   .tray.got{animation:trayglow 1s ease-in-out infinite}
   @keyframes trayglow{50%{box-shadow:inset 0 10px 16px rgba(90,10,45,.45),0 0 0 4px rgba(255,214,90,.6),0 0 22px 6px rgba(255,190,210,.9)}}
   /* ---- jelly ---- */
-  .box .gift{transform-origin:50% 100%;animation:jelly 2.8s ease-in-out infinite}
-  .box:nth-child(2) .gift{animation-delay:-.9s}.box:nth-child(3) .gift{animation-delay:-1.8s}
-  .shelf:nth-child(2) .box .gift{animation-duration:3.1s}.shelf:nth-child(3) .box .gift{animation-duration:2.5s}
   @keyframes jelly{0%,100%{transform:scale(1,1)}20%{transform:scale(1.05,.95)}40%{transform:scale(.97,1.04)}60%{transform:scale(1.02,.98)}80%{transform:scale(1,1)}}
-  .box.on .gift{animation:wob .28s ease-in-out infinite}
   @keyframes wob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.1,.9)}}
   .gift .body,.gift .lid{overflow:hidden}
   .gift .body::after,.gift .lid::after{content:"";position:absolute;left:10%;top:8%;width:42%;height:28%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
   .gift .body{box-shadow:0 8px 12px rgba(184,35,95,.2),inset 0 -8px 14px rgba(240,106,154,.22),inset 0 0 0 1.5px rgba(255,255,255,.9)}
   .box.s-lav .gift .body{box-shadow:0 8px 12px rgba(123,85,220,.2),inset 0 -8px 14px rgba(143,110,240,.22),inset 0 0 0 1.5px rgba(255,255,255,.9)}
   .box.s-gold .gift .body{box-shadow:0 8px 12px rgba(200,140,30,.25),inset 0 -8px 14px rgba(242,193,78,.35),inset 0 0 0 1.5px rgba(255,255,255,.9)}
-  .box.land .gift{animation:land .7s cubic-bezier(.3,1.6,.5,1) 1}
   @keyframes land{0%{transform:scale(1.28,.7)}35%{transform:scale(.88,1.14)}60%{transform:scale(1.08,.94)}80%{transform:scale(.97,1.03)}100%{transform:scale(1,1)}}
-  .play.jel{animation:pjel .55s cubic-bezier(.3,1.6,.5,1)}
   @keyframes pjel{0%{transform:scale(1.15,.82)}40%{transform:scale(.92,1.1)}70%{transform:scale(1.04,.97)}100%{transform:scale(1,1)}}
   .back h2{font-size:clamp(22px,6.6vw,28px)!important}
 </style>
@@ -447,11 +442,39 @@ function renderMachine(){
   $('#grid').innerHTML=h;
 }
 const boxes=()=>[...document.querySelectorAll('.box')];
-function lightOn(i){boxes().forEach(b=>b.classList.toggle('on',+b.dataset.i===i));}
+function lightOn(i){boxes().forEach(b=>{const on=+b.dataset.i===i; if(on&&!b.classList.contains('on')) poke(b.querySelector('.gift'),2.6); b.classList.toggle('on',on);});}
 function clearWin(){boxes().forEach(b=>b.classList.remove('on','win'));}
 function buildStars(){ clearWin(); }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 renderMachine();
+/* ---- jelly spring physics (กดแล้วเด้งดึ๋ง) ---- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const springs=new Map();
+function spring(el){ if(!springs.has(el)) springs.set(el,{sq:0,v:0,wob:0,ph:Math.random()*6,idle:el.classList.contains('gift')}); return springs.get(el); }
+function poke(el,s){ if(!el) return; const st=spring(el); st.v-=s; st.wob=Math.min(1.3,st.wob+0.7); }
+function burst(el,n){
+  const m=$('#treeBox'), r=el.getBoundingClientRect(), mr=m.getBoundingClientRect();
+  for(let k=0;k<n;k++){ const p=document.createElement('span'); p.className='pop'; p.textContent=k%3?'♥':'✦';
+    p.style.left=(r.left-mr.left+r.width/2-8)+'px'; p.style.top=(r.top-mr.top+r.height*0.35)+'px'; p.style.color=k%3?'#ff6fa3':'#f5c451';
+    m.appendChild(p); const a=(Math.random()-.5)*Math.PI*0.9, d=40+Math.random()*40;
+    p.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.sin(a)*d}px,${-Math.cos(a)*d-20}px) scale(1.1)`,opacity:0}],{duration:800+Math.random()*300,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>p.remove(); }
+}
+boxes().forEach(b=>spring(b.querySelector('.gift')));
+$('#grid').addEventListener('pointerdown',e=>{const b=e.target.closest('.box'); if(!b) return; poke(b.querySelector('.gift'),7); burst(b,3);});
+let lastS=performance.now();
+function springLoop(now){
+  const dt=Math.min(0.05,Math.max(0,(now-lastS)/1000)); lastS=now; const t=now/1000;
+  springs.forEach((st,el)=>{
+    if(!el.isConnected){ springs.delete(el); return; }
+    const acc=-240*st.sq-10*st.v; st.v+=acc*dt; st.sq=Math.max(-0.35,Math.min(0.35,st.sq+st.v*dt)); st.wob*=Math.exp(-dt*2.4);
+    const br=(RM||!st.idle)?0:Math.sin(t*2.2+st.ph)*0.018;
+    const q=st.sq+br, sk=st.wob*7*Math.sin(t*15+st.ph);
+    el.style.transform=`scale(${(1-q*0.5).toFixed(4)},${(1+q).toFixed(4)}) skewX(${sk.toFixed(2)}deg)`;
+  });
+  requestAnimationFrame(springLoop);
+}
+requestAnimationFrame(springLoop);
+$('#playBtn').addEventListener('pointerdown',()=>poke($('#playBtn'),5));
 { // fairy lights on the frame + floating hearts
   let lh=''; for(let k=0;k<7;k++){ const y=(k/6*100).toFixed(1); lh+=`<i style="left:0;top:${y}%;animation-delay:${k*.2}s"></i><i style="right:0;top:${y}%;animation-delay:${k*.2+.1}s"></i>`; }
   $('#lights').innerHTML=lh;
@@ -494,7 +517,7 @@ async function play(){
   if(busy) return;
   if(left<=0 || !activeTok){ shake(); return; }
   busy=true; left--; updateUI(); clearWin();
-  const btn=$('#playBtn'); btn.disabled=true; btn.classList.remove('jel'); void btn.offsetWidth; btn.classList.add('jel');
+  const btn=$('#playBtn'); btn.disabled=true; poke(btn,7);
   let res=null, err=false;
   api({action:'draw',t:activeTok}).then(r=>{res=r;}).catch(()=>{err=true;});
   let pos=Math.floor(Math.random()*9), steps=0; const t0=Date.now();
@@ -535,7 +558,7 @@ async function dropBox(i){
     {transform:`translate(${dx}px,${dy-22}px) rotate(-6deg) scale(.95)`,offset:.86,easing:'ease-in'},
     {transform:`translate(${dx}px,${dy}px) rotate(0deg) scale(.95)`}],{duration:1000,easing:'ease-in',fill:'forwards'});
   await a.finished;
-  c.classList.add('land');
+  poke(c.querySelector('.gift'),10); burst(c,6);
   $('#tray').classList.add('got');
 }
 function resetDrop(){ if(dropped){ dropped.c.remove(); dropped.b.style.visibility=''; dropped=null; } $('#tray').classList.remove('got'); }
