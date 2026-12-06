@@ -228,6 +228,37 @@
   .play:active,.play.press{box-shadow:0 2px 0 #b8235f,0 6px 12px rgba(184,35,95,.3)}
   .mLeft{color:#8a1f4f}
   .prizes svg,.box .ico svg{filter:hue-rotate(62deg) saturate(1.1)}
+  .box .q{font-size:clamp(34px,11vw,48px);font-weight:900;line-height:1;background:linear-gradient(180deg,#ff8db5,#d43d78);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff)}
+  .box .spark{position:absolute;right:12%;top:12%;font-size:12px;color:#f5c451;animation:tw 1.4s ease-in-out infinite}
+  .box.s-lav .gift .body{background:linear-gradient(180deg,#f7f2ff,#e6dbff)}.box.s-lav .gift .lid{background:linear-gradient(180deg,#fff,#efe7ff);box-shadow:0 3px 0 #cfc0f5}
+  .box.s-lav .q{background-image:linear-gradient(180deg,#b79cf7,#7b55dc)}
+  .box.s-white .gift .body{background:linear-gradient(180deg,#ffffff,#fff1f6)}
+  .box.s-gold .gift .body{background:linear-gradient(180deg,#fff8e1,#ffe39a)}.box.s-gold .gift .lid{background:linear-gradient(180deg,#fffaf0,#ffe9b0);box-shadow:0 3px 0 #e8c060}
+  .box.s-gold .q{background-image:linear-gradient(180deg,#f5c451,#c98a1e)}
+  .box.drop .gift .body{box-shadow:0 10px 18px rgba(184,35,95,.35)}
+  .tray{position:relative;width:62%;height:clamp(84px,24vw,104px);border-radius:16px 16px 22px 22px;margin-bottom:6px;
+    background:linear-gradient(180deg,#c8477e 0%,#e86b9c 30%,#f59bbd 100%);box-shadow:inset 0 10px 16px rgba(90,10,45,.45),inset 0 -3px 0 rgba(255,255,255,.4),0 2px 0 #fff}
+  .tray::before{content:"";position:absolute;left:8%;right:8%;top:8px;height:8px;border-radius:4px;background:rgba(90,10,45,.35)}
+  .tray span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;font-weight:700;color:#fff;opacity:.85;letter-spacing:.5px}
+  .tray.got{animation:trayglow 1s ease-in-out infinite}
+  @keyframes trayglow{50%{box-shadow:inset 0 10px 16px rgba(90,10,45,.45),0 0 0 4px rgba(255,214,90,.6),0 0 22px 6px rgba(255,190,210,.9)}}
+  /* ---- jelly ---- */
+  .box .gift{transform-origin:50% 100%;animation:jelly 2.8s ease-in-out infinite}
+  .box:nth-child(2) .gift{animation-delay:-.9s}.box:nth-child(3) .gift{animation-delay:-1.8s}
+  .shelf:nth-child(2) .box .gift{animation-duration:3.1s}.shelf:nth-child(3) .box .gift{animation-duration:2.5s}
+  @keyframes jelly{0%,100%{transform:scale(1,1)}20%{transform:scale(1.05,.95)}40%{transform:scale(.97,1.04)}60%{transform:scale(1.02,.98)}80%{transform:scale(1,1)}}
+  .box.on .gift{animation:wob .28s ease-in-out infinite}
+  @keyframes wob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.1,.9)}}
+  .gift .body,.gift .lid{overflow:hidden}
+  .gift .body::after,.gift .lid::after{content:"";position:absolute;left:10%;top:8%;width:42%;height:28%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+  .gift .body{box-shadow:0 8px 12px rgba(184,35,95,.2),inset 0 -8px 14px rgba(240,106,154,.22),inset 0 0 0 1.5px rgba(255,255,255,.9)}
+  .box.s-lav .gift .body{box-shadow:0 8px 12px rgba(123,85,220,.2),inset 0 -8px 14px rgba(143,110,240,.22),inset 0 0 0 1.5px rgba(255,255,255,.9)}
+  .box.s-gold .gift .body{box-shadow:0 8px 12px rgba(200,140,30,.25),inset 0 -8px 14px rgba(242,193,78,.35),inset 0 0 0 1.5px rgba(255,255,255,.9)}
+  .box.land .gift{animation:land .7s cubic-bezier(.3,1.6,.5,1) 1}
+  @keyframes land{0%{transform:scale(1.28,.7)}35%{transform:scale(.88,1.14)}60%{transform:scale(1.08,.94)}80%{transform:scale(.97,1.03)}100%{transform:scale(1,1)}}
+  .play.jel{animation:pjel .55s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pjel{0%{transform:scale(1.15,.82)}40%{transform:scale(.92,1.1)}70%{transform:scale(1.04,.97)}100%{transform:scale(1,1)}}
+  .back h2{font-size:clamp(22px,6.6vw,28px)!important}
 </style>
 </head>
 <body>
@@ -267,6 +298,7 @@
     <img id="mLogo" alt="" hidden>
     <div class="glass" id="grid"></div>
     <div class="mBase">
+      <div class="tray" id="tray"><span>ช่องรับกล่อง</span></div>
       <button class="play" id="playBtn">PLAY</button>
       <div class="mLeft">เหลือ <b id="left2">0</b> ดวง</div>
     </div>
@@ -295,8 +327,8 @@
     <div class="flip" id="flip">
       <div class="face front" id="front">
         <div class="big">🎁</div>
-        <p>คุณได้กล่องรางวัล 1 กล่อง!</p>
-        <small>แตะเพื่อเปิดรางวัล</small>
+        <p>คุณได้กล่องสุ่ม 1 กล่อง!</p>
+        <small>แตะเพื่อเปิดกล่อง</small>
       </div>
       <div class="face back">
         <div class="lbl">ยินดีด้วย! คุณได้รับ</div>
@@ -401,20 +433,15 @@ for(let i=0;i<28;i++){const s=document.createElement('i');const z=2+Math.random(
 const LAYOUT=['ส่วนลด 10%','ชุดทำความสะอาดช่องปาก','ส่วนลด 20%','แต้ม LINE x2','ส่วนลด 70%','ของที่ระลึกจากคลินิก','ส่วนลด 5%','ส่วนลด 30%','ส่วนลด 5%'];
 const ORDER=[0,1,2,5,4,3,6,7,8];   // snake path for the running light
 document.getElementById('mLogo').src=document.getElementById('markImg').src;
-function boxHTML(name){
-  const m=name.match(/ส่วนลด (\d+)%/);
-  if(m) return `<div class="pct">${m[1]}%</div><div class="lb">ส่วนลด</div>`;
-  const k=name.startsWith('ชุด')?'brush':name.startsWith('แต้ม')?'line':'gift';
-  const lb=name.startsWith('ชุด')?'ชุดทำ\nความสะอาด':name.startsWith('แต้ม')?'แต้ม LINE x2':'ของที่ระลึก';
-  return `<div class="ico">${ICONS[k]}</div><div class="lb">${lb}</div>`;
-}
+const BOXSKIN=['pink','lav','white','lav','gold','pink','white','pink','lav'];
+function boxHTML(){ return `<div class="q">?</div><div class="spark">✦</div>`; }
 const BOWSVG=`<svg class="bow" viewBox="0 0 120 60"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9cc0"/><stop offset="1" stop-color="#e0468f"/></linearGradient></defs><path d="M60 34 C40 6 10 4 12 22 C14 38 40 40 60 34Z" fill="url(#bw)"/><path d="M60 34 C80 6 110 4 108 22 C106 38 80 40 60 34Z" fill="url(#bw)"/><path d="M58 36 L44 58 L52 56 L56 60 L60 38Z M62 36 L76 58 L68 56 L64 60 L60 38Z" fill="#e0468f"/><path d="M60 26c-3-5-11-4-11 2 0 5 7 9 11 12 4-3 11-7 11-12 0-6-8-7-11-2z" fill="#ffb3cd" stroke="#fff" stroke-width="2"/><path d="M24 16c6-2 14 2 22 10" stroke="#fff" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/></svg>`;
 function renderMachine(){
   let h='';
   for(let r=0;r<3;r++){
     h+='<div class="shelf">';
     for(let c=0;c<3;c++){const i=r*3+c,n=LAYOUT[i];
-      h+=`<div class="box${n==='ส่วนลด 70%'?' gold':''}" data-i="${i}"><div class="gift">${BOWSVG}<div class="lid"></div><div class="body">${boxHTML(n)}</div></div></div>`;}
+      h+=`<div class="box s-${BOXSKIN[i]}" data-i="${i}"><div class="gift">${BOWSVG}<div class="lid"></div><div class="body">${boxHTML()}</div></div></div>`;}
     h+='</div>';
   }
   $('#grid').innerHTML=h;
@@ -467,7 +494,7 @@ async function play(){
   if(busy) return;
   if(left<=0 || !activeTok){ shake(); return; }
   busy=true; left--; updateUI(); clearWin();
-  const btn=$('#playBtn'); btn.disabled=true; btn.classList.add('press'); setTimeout(()=>btn.classList.remove('press'),150);
+  const btn=$('#playBtn'); btn.disabled=true; btn.classList.remove('jel'); void btn.offsetWidth; btn.classList.add('jel');
   let res=null, err=false;
   api({action:'draw',t:activeTok}).then(r=>{res=r;}).catch(()=>{err=true;});
   let pos=Math.floor(Math.random()*9), steps=0; const t0=Date.now();
@@ -478,8 +505,7 @@ async function play(){
   const fail=()=>{ clearWin(); left++; busy=false; btn.disabled=false; updateUI(); alertBox('เชื่อมต่อไม่ได้ ลองกด PLAY อีกครั้ง'); };
   if(err || !res || !res.ok || !res.found){ fail(); return; }
   if(res.done){ clearWin(); left=0; won=(res.results||[]).map(x=>({...prizeOf(x.prize),code:x.code})); busy=false; btn.disabled=false; updateUI(); showSummary(); return; }
-  const cands=LAYOUT.map((n,i)=>n===res.prize?i:-1).filter(i=>i>=0);
-  const target=cands.length?cands[Math.floor(Math.random()*cands.length)]:4;
+  const target=Math.floor(Math.random()*9);
   const tpos=ORDER.indexOf(target);
   const dist=((tpos-pos+9)%9)+9;                            // one more lap, then stop on target
   for(let k=0;k<=dist;k++){
@@ -488,10 +514,31 @@ async function play(){
   }
   boxes()[target].classList.add('win');
   const item={...prizeOf(res.prize),code:res.code}; won.push(item); left=res.left;
-  await sleep(900);
+  await sleep(600);
+  await dropBox(target);
+  await sleep(350);
   btn.disabled=false; showReveal(item);
 }
 $('#playBtn').addEventListener('click',play);
+let dropped=null;
+async function dropBox(i){
+  const m=$('#treeBox'), b=boxes()[i]; b.classList.remove('on','win');
+  const mr=m.getBoundingClientRect(), br=b.getBoundingClientRect(), tr=$('#tray').getBoundingClientRect();
+  const c=b.cloneNode(true); c.classList.add('drop');
+  c.style.cssText=`position:absolute;left:${br.left-mr.left}px;top:${br.top-mr.top}px;width:${br.width}px;height:${br.height}px;z-index:6;margin:0`;
+  m.appendChild(c); b.style.visibility='hidden'; dropped={c,b};
+  const dx=(tr.left+tr.width/2)-(br.left+br.width/2), dy=(tr.bottom-8-br.height*0.92)-br.top;
+  const a=c.animate([
+    {transform:'translate(0,0) scale(1)'},
+    {transform:'translate(0,-12px) scale(1.06)',offset:.18},
+    {transform:`translate(${dx}px,${dy}px) rotate(10deg) scale(.95)`,offset:.72,easing:'ease-out'},
+    {transform:`translate(${dx}px,${dy-22}px) rotate(-6deg) scale(.95)`,offset:.86,easing:'ease-in'},
+    {transform:`translate(${dx}px,${dy}px) rotate(0deg) scale(.95)`}],{duration:1000,easing:'ease-in',fill:'forwards'});
+  await a.finished;
+  c.classList.add('land');
+  $('#tray').classList.add('got');
+}
+function resetDrop(){ if(dropped){ dropped.c.remove(); dropped.b.style.visibility=''; dropped=null; } $('#tray').classList.remove('got'); }
 function alertBox(msg){ $('#hint').textContent=msg; shake(); }
 function shake(){const b=$('#treeBox');b.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});}
 
@@ -503,7 +550,7 @@ function showReveal(p){
 }
 $('#front').addEventListener('click',()=>{ $('#flip').classList.add('open'); setTimeout(confetti,350); });
 $('#nextBtn').addEventListener('click',()=>{
-  $('#reveal').classList.remove('show'); busy=false; clearWin();
+  $('#reveal').classList.remove('show'); busy=false; clearWin(); resetDrop();
   if(left<=0) showSummary();
 });
 function showSummary(){
