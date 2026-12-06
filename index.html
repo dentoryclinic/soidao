@@ -237,7 +237,14 @@
         <label class="calc" style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="likeShare" style="width:22px;height:22px;accent-color:#6a45c9"> กด Like เพจ + Share โพสต์แล้ว (+1 ดวง)</label>
         <div class="muted" style="text-align:center">หรือปรับจำนวนดวงเอง</div>
         <div class="stepper"><button id="minus">−</button><b id="cnt">0</b><button id="plus">+</button></div>
-        <button class="btn" id="startBtn" style="width:100%">เริ่มสอยดาว</button>
+        <button class="btn" id="startBtn" style="width:100%">สร้างลิงก์สอยดาว</button>
+        <div id="linkBox" class="calc" style="display:none;margin-top:12px;text-align:center">
+          <div>ลิงก์สอยดาว <b id="linkN">0</b> ดวง (ใช้ได้ครั้งเดียว)</div>
+          <div id="linkUrl" style="word-break:break-all;font-weight:600;color:#3b2470;margin:6px 0;user-select:all"></div>
+          <button class="btn" id="copyLink" style="width:100%;margin-top:6px">คัดลอกลิงก์</button>
+          <a class="btn" id="lineShare" target="_blank" rel="noopener" style="display:block;width:100%;margin-top:8px;background:#06c755;text-decoration:none;box-sizing:border-box">ส่งทาง LINE</a>
+          <button class="btn ghost" id="playHere" style="width:100%;margin-top:8px">ให้คนไข้เล่นที่เครื่องนี้</button>
+        </div>
       </div>
       <div id="tCheck" style="display:none">
         <div class="muted">พิมพ์รหัสที่อยู่บนหน้าจอคนไข้</div>
@@ -266,7 +273,6 @@ const PRIZES = [
   { id:'gift',  icon:'🎁', name:'ของที่ระลึกจากคลินิก',     desc:'รับได้ที่เคาน์เตอร์',       weight:10,  stock:null },
 ];
 const BAHT_PER_STAR = 1500;
-const STAFF_PIN = '1200';      // รหัสเข้าเมนูพนักงาน (เปลี่ยนได้)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzomfVwvhyWjDYMre5zFHPViq6WD7Coc6nLRGqU9OpVNaqT90rwe-WQ85OFfzVgnCBKoQ/exec';         // วางลิงก์ Web app ของ Google Apps Script ตรงนี้ (เว้นว่าง = โหมดทดลอง)
 const STAR_COLORS = ['#a184f2','#f3a3c4','#a6c6f6','#c4b0fa','#f7eedf','#8e6be8'];
 /* ==================================================================== */
@@ -472,10 +478,11 @@ function frame(now){
   // top star
   const tp=proj(view(0,5.45,0)); drawStar2D(tp[0],tp[1],0.6*tp[2],0.4+0.6*Math.abs(Math.cos(rot*1.2)),'#9a7cf0');
   // flying picked star
-  if(flying){const e=Math.min(1,(now-flying.t0)/750),k=1-Math.pow(1-e,3);
+  if(flying){let e=Math.min(1,(now-flying.t0)/750),k=1-Math.pow(1-e,3);
+    if(!flying.prize&&e>0.8) e=0.8+0.02*Math.sin(now/120);
     const x=flying.x+(W/2-flying.x)*k, y=flying.y+(H*0.45-flying.y)*k-Math.sin(e*Math.PI)*60, R=flying.R*(1+k*3);
     drawStar2D(x,y,R,0.3+0.7*Math.abs(Math.cos(e*Math.PI*2)),flying.c,1-Math.max(0,e-.8)*5);
-    if(e>=1){const p=flying.prize;flying=null;showReveal(p);}}
+    if(e>=1 && flying.prize){const p=flying.prize;flying=null;showReveal(p);}}
   requestAnimationFrame(frame);
 }
 
@@ -494,27 +501,50 @@ function tap(e){
 }
 
 /* ---------- logic ---------- */
+const TOKEN = (new URLSearchParams(location.search).get('t')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let staffPin = '', linkState = 'none'; // none | loading | ok | bad | error
+const prizeOf = name => PRIZES.find(p=>p.name===name) || {icon:'🎁',name,desc:'รับได้ที่เคาน์เตอร์'};
 function updateUI(){
-  $('#left').textContent=left;
-    $('#hint').textContent = left>0 ? 'แตะดาวบนต้นไม้ เพื่อสอยดาว!' : 'ให้เจ้าหน้าที่กด ⚙️ เพื่อเพิ่มสิทธิ์';
+  $('#left').textContent = left;
+  let t;
+  if(linkState==='loading') t='กำลังโหลดสิทธิ์ของคุณ…';
+  else if(linkState==='bad') t='ลิงก์นี้ไม่ถูกต้อง กรุณาติดต่อคลินิก';
+  else if(linkState==='error') t='เชื่อมต่อไม่ได้ ลองรีเฟรชอีกครั้ง';
+  else if(left>0) t='แตะดาวบนต้นไม้ เพื่อสอยดาว!';
+  else if(won.length) t='🎁 ใช้สิทธิ์ครบแล้ว — แตะที่นี่เพื่อดูรางวัลของคุณ';
+  else t = TOKEN ? 'ลิงก์นี้ไม่มีสิทธิ์เหลือแล้ว' : 'ให้เจ้าหน้าที่กด ⚙️ เพื่อเพิ่มสิทธิ์';
+  $('#hint').textContent=t;
+  $('#hint').style.cursor = (left<=0 && won.length) ? 'pointer' : '';
 }
-function randomPrize(){
-  const pool=PRIZES.filter(p=>p.stock===null||p.stock>0);
-  let t=pool.reduce((s,p)=>s+p.weight,0), r=Math.random()*t;
-  for(const p of pool){ if((r-=p.weight)<0) return p; }
-  return pool[pool.length-1];
+$('#hint').addEventListener('click',()=>{ if(left<=0 && won.length) showSummary(); });
+
+async function openLink(tok){
+  linkState='loading'; updateUI();
+  try{
+    const r=await api({action:'open',t:tok});
+    if(!r.ok) throw 0;
+    if(!r.found){ linkState='bad'; left=0; won=[]; updateUI(); return; }
+    linkState='ok'; left=Math.max(0,r.n-r.used);
+    won=(r.results||[]).map(x=>({...prizeOf(x.prize),code:x.code,used:x.used}));
+    buildStars(); updateUI();
+    if(left<=0 && won.length) showSummary();
+  }catch(e){ linkState='error'; updateUI(); }
 }
+let activeTok = TOKEN;
 function pick(s){
   if(busy) return;
-  if(left<=0){ shake(); return; }
+  if(left<=0 || !activeTok){ shake(); return; }
   busy=true; left--; updateUI();
   s.gone=true;
-  let p=randomPrize(); if(p.stock!==null) p.stock--;
-  const c=genCode(); const item={...p,code:c}; won.push(item);
-  queueLog({action:'log',code:c,prize:p.name,bill:curBill});
-  p=item;
-  flying={x:s.sp[0],y:s.sp[1],R:s.sp[2],c:s.c,t0:performance.now(),prize:p};
+  const f={x:s.sp[0],y:s.sp[1],R:s.sp[2],c:s.c,t0:performance.now(),prize:null};
+  flying=f;
+  api({action:'draw',t:activeTok}).then(r=>{
+    if(!r.ok || !r.found) throw 0;
+    if(r.done){ left=0; won=(r.results||[]).map(x=>({...prizeOf(x.prize),code:x.code})); flying=null; busy=false; updateUI(); showSummary(); return; }
+    const item={...prizeOf(r.prize),code:r.code}; won.push(item); left=r.left; f.prize=item;
+  }).catch(()=>{ flying=null; s.gone=false; left++; busy=false; updateUI(); alertBox('เชื่อมต่อไม่ได้ ลองแตะดาวใหม่อีกครั้ง'); });
 }
+function alertBox(msg){ $('#hint').textContent=msg; shake(); }
 function shake(){const b=$('#treeBox');b.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});}
 
 function showReveal(p){
@@ -529,62 +559,63 @@ $('#nextBtn').addEventListener('click',()=>{
   if(left<=0) showSummary();
 });
 function showSummary(){
-  $('#sumList').innerHTML=won.map(p=>`<li><span>${p.icon}</span>${p.name}<small>${p.code}</small></li>`).join('');
-  $('#sumTime').textContent=new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+  $('#sumList').innerHTML=won.map(p=>`<li><span>${p.icon}</span>${esc(p.name)}<small>${esc(p.code)}</small></li>`).join('');
+  $('#sumTime').textContent = activeTok ? 'ลิงก์ '+activeTok+' · ใช้สิทธิ์ครบแล้ว เปิดลิงก์นี้อีกครั้งเพื่อดูรางวัลได้' : '';
   $('#summary').classList.add('show');
 }
-$('#doneBtn').addEventListener('click',()=>{ $('#summary').classList.remove('show'); won=[]; buildStars(); updateUI(); });
-function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const r=new Uint32Array(6);crypto.getRandomValues(r);
-  return 'DT-'+[...r].map(x=>A[x%A.length]).join('');}
+$('#doneBtn').addEventListener('click',()=>{ $('#summary').classList.remove('show'); updateUI(); });
 
-/* ---------- บันทึก / ตรวจรหัส (Google Sheet) ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- เชื่อม Google Sheet (ถ้าไม่มี SCRIPT_URL = โหมดทดลองในเครื่อง) ---------- */
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const nowTH=()=>new Date().toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'});
-async function api(params){
-  if(!SCRIPT_URL){ // โหมดทดลอง: เก็บในเครื่องนี้เท่านั้น
-    const db=store.get('soidao_demo',{});
-    if(params.action==='log'){ if(!db[params.code]) db[params.code]={code:params.code,prize:params.prize,wonAt:nowTH(),bill:params.bill,used:false}; store.set('soidao_demo',db); return {ok:true}; }
-    const r=db[params.code]; if(!r) return {ok:true,found:false};
-    if(params.action==='check') return {ok:true,found:true,...r};
-    if(params.action==='redeem'){ if(r.used) return {ok:true,found:true,...r,already:true}; r.used=true;r.usedAt=nowTH();store.set('soidao_demo',db);return {ok:true,found:true,...r}; }
+function rid(n){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=new Uint32Array(n);crypto.getRandomValues(r);for(const x of r)s+=A[x%A.length];return s;}
+function demoDraw(){const t=PRIZES.reduce((s,p)=>s+p.weight,0);let r=Math.random()*t;for(const p of PRIZES){if((r-=p.weight)<0)return p.name;}return PRIZES[0].name;}
+async function api(q){
+  if(SCRIPT_URL){ const res=await fetch(SCRIPT_URL+'?'+new URLSearchParams(q)); return res.json(); }
+  const db=store.get('soidao_demo2',{links:{},codes:{}}); const save=()=>store.set('soidao_demo2',db);
+  const okPin=q.pin==='1200';
+  switch(q.action){
+    case 'auth': return okPin?{ok:true}:{ok:false,error:'pin'};
+    case 'mint': { if(!okPin) return {ok:false,error:'pin'}; const t=rid(8); db.links[t]={n:+q.n,used:0,bill:q.bill}; save(); return {ok:true,t,n:+q.n}; }
+    case 'open': { const L=db.links[q.t]; if(!L) return {ok:true,found:false}; return {ok:true,found:true,n:L.n,used:L.used,results:Object.values(db.codes).filter(c=>c.t===q.t)}; }
+    case 'draw': { const L=db.links[q.t]; if(!L) return {ok:true,found:false};
+      if(L.used>=L.n) return {ok:true,found:true,done:true,results:Object.values(db.codes).filter(c=>c.t===q.t)};
+      const code='DT-'+rid(6), prize=demoDraw(); db.codes[code]={code,prize,t:q.t,wonAt:nowTH(),bill:L.bill,used:false}; L.used++; save();
+      return {ok:true,found:true,prize,code,left:L.n-L.used}; }
+    case 'check': case 'redeem': { if(!okPin) return {ok:false,error:'pin'}; const c=db.codes[q.code]; if(!c) return {ok:true,found:false};
+      if(q.action==='check'||c.used) return {ok:true,found:true,already:q.action==='redeem',...c};
+      c.used=true;c.usedAt=nowTH();save(); return {ok:true,found:true,...c}; }
   }
-  const res=await fetch(SCRIPT_URL+'?'+new URLSearchParams(params));
-  return res.json();
+  return {ok:false};
 }
-function queueLog(item){const q=store.get('soidao_queue',[]);q.push(item);store.set('soidao_queue',q);flush();}
-let flushing=false;
-async function flush(){
-  if(flushing) return; flushing=true;
-  let q=store.get('soidao_queue',[]);
-  while(q.length){ try{ const r=await api(q[0]); if(!r.ok) break; q.shift(); store.set('soidao_queue',q);}catch(e){ break; } }
-  flushing=false;
-}
-setInterval(flush,15000); addEventListener('online',flush);
-
 
 /* ---------- staff panel ---------- */
 let cnt=0;
 const setCnt=v=>{cnt=Math.max(0,Math.min(19,v));$('#cnt').textContent=cnt;};
-let curBill=0, staffIn=false;
-$('#demoNote').textContent = SCRIPT_URL ? '' : 'โหมดทดลอง: ยังไม่ได้เชื่อม Google Sheet รหัสจะตรวจได้เฉพาะเครื่องนี้';
+$('#demoNote').textContent = SCRIPT_URL ? '' : 'โหมดทดลอง: ยังไม่ได้เชื่อม Google Sheet (รหัสพนักงาน 1200)';
 function openStaff(){ $('#bill').value=''; setCnt(0); $('#likeShare').checked=false; $('#billCalc').textContent='ทุก 1,500 บาท = 1 ดวง';
-  $('#pinBox').style.display=staffIn?'none':'block'; $('#staffBody').style.display=staffIn?'block':'none';
+  $('#linkBox').style.display='none';
+  $('#pinBox').style.display=staffPin?'none':'block'; $('#staffBody').style.display=staffPin?'block':'none';
   $('#pinIn').value=''; $('#pinErr').style.display='none'; $('#checkRes').innerHTML=''; $('#codeIn').value='';
-  $('#staff').classList.add('show'); if(!staffIn) setTimeout(()=>$('#pinIn').focus(),100); }
+  $('#staff').classList.add('show'); if(!staffPin) setTimeout(()=>$('#pinIn').focus(),100); }
 $('#staffBtn').addEventListener('click',openStaff);
-$('#pinOk').onclick=()=>{ if($('#pinIn').value===STAFF_PIN){staffIn=true;openStaff();} else $('#pinErr').style.display='block'; };
+$('#pinOk').onclick=async()=>{
+  const pin=$('#pinIn').value; $('#pinErr').style.display='block'; $('#pinErr').textContent='กำลังตรวจ…';
+  try{ const r=await api({action:'auth',pin}); if(r.ok){ staffPin=pin; openStaff(); } else $('#pinErr').textContent='รหัสไม่ถูกต้อง'; }
+  catch(e){ $('#pinErr').textContent='เชื่อมต่อไม่ได้ ลองใหม่'; }
+};
 $('#pinIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pinOk').click();});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   $('#tGive').style.display=b.dataset.t==='give'?'block':'none'; $('#tCheck').style.display=b.dataset.t==='check'?'block':'none';});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function normCode(v){v=v.toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.startsWith('DT'))v=v.slice(2);return v?'DT-'+v:'';}
 async function doCheck(action){
   const code=normCode($('#codeIn').value); if(!code) return; $('#codeIn').value=code;
   const box=$('#checkRes'); box.innerHTML='<div class="res no">กำลังตรวจ…</div>';
   try{
-    await flush();
-    const r=await api({action,code});
+    const r=await api({action,code,pin:staffPin});
     if(!r.ok) throw new Error(r.error||'error');
     if(!r.found){ box.innerHTML=`<div class="res used">❌ ไม่พบรหัสนี้<b>${esc(code)}</b>ตรวจตัวอักษรอีกครั้ง</div>`; return; }
     const info=`<b>${esc(r.prize)}</b>สอยเมื่อ ${esc(r.wonAt)}${r.bill?` · บิล ${Number(r.bill).toLocaleString()} บาท`:''}`;
@@ -599,10 +630,28 @@ $('#codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')doCheck('check');
 function recalc(){const b=+$('#bill').value||0, n=Math.floor(b/BAHT_PER_STAR), ls=$('#likeShare').checked?1:0;
   $('#billCalc').textContent=`ยอด ${b.toLocaleString()} บาท → ${n} ดวง`+(ls?' + Like/Share 1 ดวง':''); setCnt(n+ls);}
 $('#bill').addEventListener('input',recalc); $('#likeShare').addEventListener('change',recalc);
-
 $('#minus').onclick=()=>setCnt(cnt-1); $('#plus').onclick=()=>setCnt(cnt+1);
-$('#closeStaff').onclick=()=>{ $('#staff').classList.remove('show'); staffIn=false; };
-$('#startBtn').onclick=()=>{ if(cnt<=0) return; staffIn=false; curBill=+$('#bill').value||0; left=cnt; won=[]; buildStars(); updateUI(); $('#staff').classList.remove('show'); };
+$('#closeStaff').onclick=()=>{ $('#staff').classList.remove('show'); staffPin=''; };
+
+let lastLink='';
+$('#startBtn').onclick=async()=>{
+  if(cnt<=0) return;
+  const btn=$('#startBtn'); btn.disabled=true; btn.textContent='กำลังสร้างลิงก์…';
+  try{
+    const bill=+$('#bill').value||0;
+    const r=await api({action:'mint',pin:staffPin,n:cnt,bill,src:[bill?'บิล':'',$('#likeShare').checked?'Like/Share':''].filter(Boolean).join('+')||'อื่นๆ'});
+    if(!r.ok) throw 0;
+    lastLink=location.origin+location.pathname+'?t='+r.t;
+    $('#linkUrl').textContent=lastLink; $('#linkN').textContent=r.n;
+    $('#lineShare').href='https://line.me/R/share?text='+encodeURIComponent(`🎄 สอยดาว Dentory\nคุณได้รับสิทธิ์สอยดาว ${r.n} ดวง ⭐\nกดลิงก์นี้เพื่อสอยดาวได้ 1 ครั้ง:\n${lastLink}`);
+    $('#linkBox').style.display='block'; $('#linkBox').dataset.t=r.t;
+  }catch(e){ $('#billCalc').textContent='สร้างลิงก์ไม่สำเร็จ ลองใหม่อีกครั้ง'; }
+  btn.disabled=false; btn.textContent='สร้างลิงก์ใหม่';
+};
+$('#copyLink').onclick=async()=>{ try{ await navigator.clipboard.writeText(lastLink); $('#copyLink').textContent='คัดลอกแล้ว ✓'; }catch(e){ $('#copyLink').textContent='กดค้างที่ลิงก์เพื่อคัดลอก'; } setTimeout(()=>$('#copyLink').textContent='คัดลอกลิงก์',1800); };
+$('#playHere').onclick=()=>{ activeTok=$('#linkBox').dataset.t; $('#staff').classList.remove('show'); staffPin=''; openLink(activeTok); };
+
+if(TOKEN){ document.querySelector('.gear').style.display='none'; }
 
 /* ---------- confetti ---------- */
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
@@ -624,6 +673,7 @@ function loop(){
 }
 
 resize(); buildStars(); updateUI(); requestAnimationFrame(frame);
+if(TOKEN) openLink(TOKEN);
 </script>
 </body>
 </html>
